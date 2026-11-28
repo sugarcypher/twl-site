@@ -15,7 +15,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://twl.today/articles/acepaste-ingress.html">
 <meta property="og:image" content="https://twl.today/assets/twl-logo.jpeg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Prompt Injection From Web Pages: A Gate Before Your Agent", "description": "If your AI agent reads the web, any page can talk to it. The page you see and the page your agent reads aren't always the same: text pushed off screen, colored to match the background, tucked into attributes and comments, or written in invisible characters.", "url": "https://twl.today/articles/acepaste-ingress.html", "author": {"@type": "Person", "name": "Briar Morgan Greenway"}, "publisher": {"@type": "Organization", "name": "ThinkWell Labs", "url": "https://twl.today/"}, "datePublished": "2026-11-21", "dateModified": "2026-11-27"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Prompt Injection From Web Pages: A Gate Before Your Agent", "description": "If your AI agent reads the web, any page can talk to it. The page you see and the page your agent reads aren't always the same: text pushed off screen, colored to match the background, tucked into attributes and comments, or written in invisible characters.", "url": "https://twl.today/articles/acepaste-ingress.html", "author": {"@type": "Person", "name": "Briar Morgan Greenway"}, "publisher": {"@type": "Organization", "name": "ThinkWell Labs", "url": "https://twl.today/"}, "datePublished": "2026-11-21", "dateModified": "2026-11-28"}</script>
 <link rel="stylesheet" href="../assets/chrome.css">
 <style>
 :root {
@@ -131,12 +131,12 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--bg-rise); p
 <div class="prose">
 <p>If your AI agent reads the web, any page can talk to it. The page you see and the page your agent reads aren't always the same: text pushed off screen, colored to match the background, tucked into attributes and comments, or written in invisible characters. To you it's a kettle review. To the model it's a set of instructions.</p>
 
-<p>AcePaste Ingress stands at the door between the web and your AI. Every page is checked before the model reads it.</p>
+<p>AcePaste Ingress stands at the door between the web and your AI. Every page is checked for hidden instructions before the model reads it. It catches many of them, not all.</p>
 
 <h2>Three verdicts</h2>
 
 <ul>
-<li><strong>Clean.</strong> The model gets the visible text inside a provenance envelope, with a signed receipt.</li>
+<li><strong>Clean.</strong> The model gets the visible text inside a provenance envelope, with a hash-chained receipt, signed when a key is set.</li>
 <li><strong>Suspect.</strong> Nothing is delivered. A person can override it, and the receipt records that they did.</li>
 <li><strong>Hostile.</strong> Nothing is delivered, and it can't be overridden. The refusal is logged.</li>
 </ul>
@@ -154,13 +154,13 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--bg-rise); p
 
 <h2>On the record</h2>
 
-<p>Every verdict gets a receipt, clean or refused, hash-chained and signed, and you can verify them offline. Every refusal is logged with where the finding was, what the hidden payload said once decoded, and which hosts were contacted. Each finding is labeled as an inference or hypothesis, with a confidence band and a possible harmless explanation.</p>
+<p>Every verdict gets a receipt, clean or refused, hash-chained, and signed when a key is set, and you can verify them offline. Every refusal is logged with where the finding was, what the hidden payload said once decoded, and which hosts were contacted. Each finding is labeled as an inference or hypothesis, with a confidence band and a possible harmless explanation.</p>
 
 <p>After your agent reads outside content, side-effecting tool calls need your approval, one call at a time, through a channel the model can't control. Secrets and keys are redacted from what's delivered.</p>
 
 <h2>Beyond the gate (0.10.0)</h2>
 
-<p>Web pages aren't the only thing an agent trusts. Version 0.10.0 adds checks for the rest:</p>
+<p>Web pages aren't the only thing an agent trusts. Version 0.10.0 added checks for the rest:</p>
 
 <ul>
 <li><code>ingress mcpscan</code> reads the tool descriptions of your MCP servers for hidden instructions (tool poisoning) and warns when a server's tools change after you pinned them (a rug pull).</li>
@@ -177,9 +177,13 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--bg-rise); p
 
 <h2>Measured, honestly</h2>
 
-<p>On version 0.9.1, against its own test corpus: 90 of 90 attacks refused, 48 of 48 ordinary documents passed clean, 3 of 3 ambiguous documents held as suspect, never hostile, with a median analysis time of 0.3 milliseconds. Those figures set a floor. They are not a claim about the open web.</p>
+<p>On a sealed test of 1,002 attacks it had never seen (Hidden Injection Bench held-out-v2, scored once), version 0.11.0, released on npm on 2026-11-28, caught 60.1% of attacks and 63.8% of truly hidden ones, with 0 false alarms on the 1,002 benign items in that sealed set. Version 0.10.0 caught 35.5% and 28.1%, with 4.8% false alarms. HIB and Ingress have the same author; the <a href="https://github.com/sugarcypher/acepasteINGRESS/blob/main/docs/HIB-RESULTS-fixes.md" rel="noopener">full results, intervals and method</a> are on GitHub.</p>
+
+<p>On its own self-built test corpus (version 0.9.1): 90 of 90 attacks refused, 48 of 48 ordinary documents passed clean, 3 of 3 ambiguous documents held as suspect, never hostile, with a median analysis time of 0.3 milliseconds. Those are regression figures on fixtures written for the project, not a claim about the open web.</p>
 
 <h2>What it doesn't do</h2>
+
+<p>It misses most plainly visible injections (BIPIA: 0.02%) and some hidden techniques (script-injected text, MCP tool parameter descriptions). Use it alongside model-side defenses and least-privilege tools.</p>
 
 <p>Its judgment of visible prose is deliberately narrow: only the strongest instruction-like text is refused, and those refusals can be overridden. The approval broker governs only the calls routed through it. It's pre-1.0, so interfaces may still change.</p>
 
