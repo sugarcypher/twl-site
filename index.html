@@ -109,6 +109,10 @@
       <span class="lbl"><b>Packages</b>AI security, on npm.</span>
     </div>
     <div class="counter" role="listitem">
+      <span class="num" data-count="12370" data-dl-counter>12,370</span>
+      <span class="lbl"><b>Downloads</b>Of those packages, on npm.</span>
+    </div>
+    <div class="counter" role="listitem">
       <span class="num" data-count="3">3</span>
       <span class="lbl"><b>Books</b>Kindle, paperback and hardcover.</span>
     </div>
@@ -738,18 +742,18 @@
   });
   function run(el) {
     var target = +el.getAttribute('data-count');
-    if (reduce || target === 0) { el.textContent = target; return; }
+    if (reduce || target === 0) { el.textContent = target.toLocaleString(); return; }
     var start = null, dur = 1400;
     function step(t) {
       if (!start) start = t;
       var p = Math.min((t - start) / dur, 1);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString();
       if (p < 1) requestAnimationFrame(step);
     }
     el.textContent = 0;
     requestAnimationFrame(step);
     // Land on the real number even if frames are throttled (background tab).
-    setTimeout(function () { el.textContent = target; }, dur + 200);
+    setTimeout(function () { el.textContent = target.toLocaleString(); }, dur + 200);
   }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
