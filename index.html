@@ -160,9 +160,9 @@
         <div class="body">
           <p class="tag"><span class="badge">Live</span> AI security · 3 npm packages</p>
           <h3>AcePaste Ingress</h3>
-          <p>Stands at the door between the web and your AI. Every page is checked before the AI reads it, for hidden text, invisible characters, look-alike letters and content shown only to AI. What it finds is refused, logged and given a hash-chained receipt, signed when a key is set. It also checks what else your AI trusts. Version 0.11.0, released 2026-11-28, caught 60.1% of 1,002 unseen attacks with no false alarms on the sealed set (0.10.0: 35.5%) (<a href="https://github.com/sugarcypher/acepasteINGRESS/blob/main/docs/HIB-RESULTS-fixes.md" rel="noopener">results</a>). It misses most plainly visible injections, so use it alongside model-side defenses and least-privilege tools.</p>
-          <p class="pkgs">Added in 0.10.0: <code>mcpscan</code> (poisoned MCP tools and rug pulls), <code>show</code> (what you see beside what your AI receives), <code>reposcan</code> and a GitHub Action (hidden instructions and Trojan Source in repos), <code>outcheck</code> (data leaking through links and images), <code>pkgcheck</code> (made-up and look-alike packages) and <code>filescan</code> / <code>corpusscan</code> (hidden text in documents and RAG folders).</p>
-          <p class="pkgs">On npm as <code>@acepaste/ingress</code> (the engine), <code>ingress-http</code> (an HTTP service you host) and <code>ingress-mcp</code> (an MCP server).</p>
+          <p>Stands at the door between the web and your AI. Every page is checked before the AI reads it, for hidden text, invisible characters, look-alike letters and content shown only to AI. What it finds is refused, logged and given a hash-chained receipt. Now with scanners for MCP servers, repos, packages and files.</p>
+          <p>Version 0.11.0 caught 60.1% of 1,002 unseen attacks with no false alarms on the sealed set (0.10.0: 35.5%). It misses most plainly visible injections, so use it alongside model-side defenses and least-privilege tools.</p>
+          <p class="pkgs">Free on npm as <code>@acepaste/ingress</code>, <code>ingress-http</code> and <code>ingress-mcp</code>. Full results and method at acepaste.xyz/ingress.</p>
           <span class="url">acepaste.xyz/ingress ↗</span>
         </div>
       </a>
@@ -421,15 +421,6 @@
 
 
     </div>
-<!-- list:start -->
-<form class="list-signup" id="field-notes" action="https://twl-list.13531nxt.workers.dev/subscribe" method="post">
-  <label class="ls-h" for="ls-email">Get the field notes</label>
-  <p class="ls-sub">One short email a week or less from ThinkWell Labs: how institutions and information systems shape what we think, and the tools to see it. Plus a free one-page guide to start.</p>
-  <div class="ls-row"><input id="ls-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email"><button type="submit">Send me the guide</button></div>
-  <div class="ls-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <p class="ls-fine">No spam. One click to unsubscribe. Your email is used only for this list. <a href="privacy.html#list">Privacy</a></p>
-</form>
-<!-- list:end -->
   </div>
 </section>
 
@@ -703,7 +694,7 @@
       <p>Briar reads everything that arrives. Research collaborations, consulting and product work, press, and sponsorship of the program are all welcome.</p>
       <a class="btn btn-dark btn-lg" href="mailto:b@twl.today">b@twl.today</a>
     </div>
-    <form class="list-signup" action="https://twl-list.13531nxt.workers.dev/subscribe" method="post" style="margin-top:0">
+    <form class="list-signup" id="field-notes" action="https://twl-list.13531nxt.workers.dev/subscribe" method="post" style="margin-top:0">
       <label class="ls-h" for="ls-email-2">Get the field notes</label>
       <p class="ls-sub">One short email a week or less: new papers, tools and field notes. Plus a free one-page guide to start.</p>
       <div class="ls-row"><input id="ls-email-2" type="email" name="email" placeholder="you@example.com" required autocomplete="email"><button type="submit">Send me the guide</button></div>
