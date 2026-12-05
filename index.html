@@ -39,6 +39,17 @@
 .list-signup .ls-fine a { color: #9aa2ad; text-decoration: underline; border: 0; }
 .list-signup .ls-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .list-signup :focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
+
+/* lab-numbers row: ten counters sit 5 + 5 on wide screens; the Live R&D counter is a link */
+@media (min-width: 1101px) { .counters { grid-template-columns: repeat(5, 1fr); } }
+.counter-link { position: relative; transition: background .15s; }
+.counter-link:hover { background: rgba(255,255,255,.12); }
+.counter-link .counter-a { color: inherit; text-decoration: none; border: 0; }
+.counter-link .counter-a::after { content: ""; position: absolute; inset: 0; }
+.counter-link .counter-a:focus-visible { outline: none; }
+.counter-link:focus-within { outline: 3px solid var(--yellow, #ffd23f); outline-offset: 2px; }
+.counter:nth-child(9) { border-top-color: #3cc4f0; }
+.counter:nth-child(10) { border-top-color: #a58cff; }
 </style>
 </head>
 <body>
@@ -54,6 +65,7 @@
     <nav aria-label="Primary">
       <a href="#work">Work</a>
       <a href="#research">Research</a>
+      <a href="#live-rd" class="tw-hide-sm">Live R&amp;D</a>
       <a href="#briar">Briar</a>
       <a href="articles/">Articles</a>
       <a href="program.html" class="tw-hide-sm">Program</a>
@@ -119,6 +131,10 @@
     <div class="counter" role="listitem">
       <span class="num" data-count="12" data-count-of="#research ol.papers > li:not(.is-forthcoming):not(.is-locked)">12</span>
       <span class="lbl"><b>Papers</b>Free to read and share.</span>
+    </div>
+    <div class="counter counter-link" role="listitem">
+      <span class="num" data-count-of="#live-rd ol.papers > li" data-count="1">1</span>
+      <span class="lbl"><b><a class="counter-a" href="#live-rd">Live R&amp;D</a></b>Experiments, run in the open.</span>
     </div>
     <div class="counter" role="listitem">
       <span class="num" data-count="0">0</span>
@@ -580,9 +596,38 @@
   </div>
 </section>
 
-<!-- ── 03 BRIAR ─────────────────────────────────────── -->
+<!-- ── 03 LIVE R&D ──────────────────────────────────── -->
+<section class="section" id="live-rd" aria-labelledby="live-rd-h">
+  <div class="rail" aria-hidden="true"><span>03 — Live R&amp;D</span></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">03 · Live R&amp;D</p>
+      <h2 id="live-rd-h">Live R&amp;D. <span class="muted">Experiments still running, published with their data.</span></h2>
+      <p class="sec-note">Each experiment has a notebook page: the premise, the method, what the runs show so far, what they don't, and a run log you can verify.</p>
+    </div>
+
+    <ol class="papers">
+      <li>
+        <a href="liveR%26D/GRIgate/">
+          <span class="p-tag"><span class="status">Experiment</span>AI safety · agents</span>
+          <span class="p-title">GRIgate: a flag for greed</span>
+          <span class="p-desc">GRIgate logs every time an AI agent asks for more, and flags it on a 0–3 greed danger scale only when the ask goes beyond need or serves the asker at someone else's expense. Rules first; a model only fills gaps. Every run is hash-chained.</span>
+          <span class="p-meta">Live notebook · Dec 2026 · not validated</span>
+        </a>
+      </li>
+    </ol>
+
+    <div class="papers-foot">
+      <div class="links">
+        <a class="btn btn-dark" href="liveR%26D/">All experiments</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 04 BRIAR ─────────────────────────────────────── -->
 <section class="section section-black" id="briar" aria-labelledby="briar-h">
-  <div class="rail" aria-hidden="true"><span>03 — The team</span></div>
+  <div class="rail" aria-hidden="true"><span>04 — The team</span></div>
   <div class="wrap briar">
     <div class="portrait">
       <div class="portrait-frame">
@@ -593,7 +638,7 @@
     </div>
 
     <div class="briar-text">
-      <p class="kicker kicker-yellow">03 · The team</p>
+      <p class="kicker kicker-yellow">04 · The team</p>
       <h2 id="briar-h">The lab is <span class="c-yellow">one person</span>.</h2>
       <p class="big">Every product, paper and instrument on this site starts with Briar Morgan Greenway: the originating question, the design decisions, and final responsibility for what ships.</p>
       <p>AI collaborators draft, analyze and build alongside, and are credited by name wherever their contribution is substantive, as on The Chassisuum.</p>
@@ -609,12 +654,12 @@
   </div>
 </section>
 
-<!-- ── 04 PRINCIPLES ────────────────────────────────── -->
+<!-- ── 05 PRINCIPLES ────────────────────────────────── -->
 <section class="section" id="principles" aria-labelledby="principles-h">
-  <div class="rail" aria-hidden="true"><span>04 — Principles</span></div>
+  <div class="rail" aria-hidden="true"><span>05 — Principles</span></div>
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker">04 · What it's for</p>
+      <p class="kicker">05 · What it's for</p>
       <h2 id="principles-h">Ordinary life, on your own terms. <span class="muted">Taking part shouldn't mean giving yourself up.</span></h2>
     </div>
     <ul class="outcomes">
@@ -649,11 +694,11 @@
   </div>
 </section>
 
-<!-- ── 05 CONTACT ───────────────────────────────────── -->
+<!-- ── 06 CONTACT ───────────────────────────────────── -->
 <section class="section section-yellow" id="contact" aria-labelledby="contact-h">
   <div class="wrap contact">
     <div>
-      <p class="kicker">05 · Contact</p>
+      <p class="kicker">06 · Contact</p>
       <h2 id="contact-h">Collaborate, commission, sponsor — or just say hello.</h2>
       <p>Briar reads everything that arrives. Research collaborations, consulting and product work, press, and sponsorship of the program are all welcome.</p>
       <a class="btn btn-dark btn-lg" href="mailto:b@twl.today">b@twl.today</a>
@@ -707,6 +752,7 @@
         <li><a href="program.html">Program statement</a></li>
         <li><a href="papers.html">All papers</a></li>
         <li><a href="articles/">Articles</a></li>
+        <li><a href="liveR%26D/">Live R&amp;D</a></li>
         <li><a href="ocs.html">OCS framework</a></li>
         <li><a href="privacy.html">Privacy</a></li>
         <li><a href="terms.html">Terms</a></li>

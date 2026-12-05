@@ -1,0 +1,40 @@
+/* Greed Label + score swatches (shared by the GRIgate page and explorer). Palette is a DRAFT; color is never the only signal. */
+.gri-sw { display: inline-block; padding: 2px 8px; border-radius: 3px; font: 600 12px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; border: 2px solid transparent; white-space: nowrap; max-width: 100%; }
+@media (max-width: 760px) { .gri-sw { white-space: normal; overflow-wrap: anywhere; } }
+.gri-sw--dotted { border: 2px dotted #000; }
+.gri-sw--uncertain { border: 2px dashed currentColor; }
+.gri-sw--hatch { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.18) 0 4px, transparent 4px 9px) !important; }
+.gri-nocolor .gri-sw, .gri-nocolor .gri-word, html.no-color .gri-sw, html.no-color .gri-word { background: transparent !important; background-image: none !important; color: inherit !important; border: 1px solid currentColor; }
+html.no-color .gri-sw--uncertain, .gri-nocolor .gri-sw--uncertain { border-style: dashed; }
+html.no-color .gri-sw--dotted, .gri-nocolor .gri-sw--dotted { border-style: dotted; }
+
+.gri-label { background: #fff; color: #000; border: 2px solid #000; padding: 10px 12px 12px; max-width: 460px; font: 14px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.gri-label * { max-width: 100%; }
+.gri-label-title { font: 900 30px/1 "Helvetica Neue", Helvetica, Arial, sans-serif; margin: 0 0 4px; letter-spacing: -0.01em; color: #000; border-bottom: 1px solid #000; padding-bottom: 4px; }
+.gri-label-demo { margin: 4px 0; font: 700 11px/1.3 ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: .06em; color: #000; border: 1px dashed #000; padding: 2px 6px; display: inline-block; }
+.gri-label-sub { font: 11px/1.4 ui-monospace, Menlo, monospace; color: #333; margin-bottom: 4px; overflow-wrap: anywhere; }
+.gri-label-row { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-top: 1px solid #000; align-items: baseline; flex-wrap: wrap; }
+.gri-label-row.thick { border-top: 8px solid #000; padding-top: 5px; }
+.gri-label-row .gri-k { font-weight: 700; }
+.gri-label-row .gri-v { text-align: right; overflow-wrap: anywhere; flex: 1 1 50%; }
+.gri-label-amounts .gri-label-row { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); }
+.gri-label-amounts .gri-label-row > span:not(:first-child) { text-align: right; }
+.gri-label-colhead { font: 700 11px/1.3 ui-monospace, Menlo, monospace; text-transform: uppercase; border-top: 4px solid #000 !important; }
+.gri-label-amounts .gri-muted { display: block; color: #333; }
+.gri-pct { font-weight: 700; }
+.gri-num { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.gri-label-basis { font-size: 11.5px; color: #333; margin: 0 0 3px; overflow-wrap: anywhere; }
+.gri-label-score .gri-sw { font-size: 13px; }
+.gri-label-note { margin: 3px 0; font-size: 12px; color: #000; overflow-wrap: anywhere; }
+.gri-label-contains { margin: 0; padding: 5px 0 3px; border-top: 8px solid #000; font-weight: 900; text-transform: uppercase; overflow-wrap: anywhere; color: #000; }
+.gri-label-may { margin: 0; padding: 3px 0; border-top: 1px solid #000; font-weight: 700; overflow-wrap: anywhere; color: #000; }
+.gri-label-shared, .gri-label-line { margin: 0; padding: 3px 0; border-top: 1px solid #000; font-size: 12.5px; overflow-wrap: anywhere; color: #000; }
+.gri-label-foot { margin: 6px 0 0; padding-top: 4px; border-top: 4px solid #000; font: 10.5px/1.4 ui-monospace, Menlo, monospace; color: #333; overflow-wrap: anywhere; }
+.gri-wordmap { border-top: 4px solid #000; margin-top: 4px; padding-top: 4px; }
+.gri-wordmap-h { font: 700 11px/1.3 ui-monospace, Menlo, monospace; text-transform: uppercase; margin-bottom: 4px; }
+.gri-wordmap-path { font: 11px/1.3 ui-monospace, Menlo, monospace; color: #222; margin: 4px 0 2px; overflow-wrap: anywhere; }
+.gri-wordmap-strip { display: flex; flex-wrap: wrap; gap: 3px; }
+.gri-word { display: inline-block; font: 11px/1.4 ui-monospace, Menlo, monospace; padding: 1px 5px; border-radius: 2px; border: 1px solid #000; overflow-wrap: anywhere; max-width: 100%; }
+.gri-label-side { font: 900 13px/1 ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; background: #000; color: #fff; padding: 6px 12px; margin: -10px -12px 8px; width: calc(100% + 24px); max-width: none !important; box-sizing: border-box; }
+.gri-label--human .gri-label-side::before { content: "\25A0\00a0\00a0" / ""; }
+.gri-label--ai .gri-label-side::before { content: "\25CF\00a0\00a0" / ""; }

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>GRIgate Log &amp; Results Explorer — ThinkWell Labs</title>
+<meta name="description" content="Explore GRIgate logs in your browser: filter and sort every logged turn and outbound call, human side and AI side, open its Greed Label, trace links between calls, and check the hash chain. Nothing you load is uploaded.">
+<meta name="author" content="Briar Morgan Greenway">
+<meta name="theme-color" content="#060a0f">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/jpeg" href="../../../assets/twl-logo-mark.jpeg">
+<link rel="stylesheet" href="../../../assets/chrome.css">
+<link rel="stylesheet" href="../grigate-label.css">
+<link rel="stylesheet" href="explorer.css">
+</head>
+<body>
+<a class="tw-skip" href="#main">Skip to content</a>
+<header class="tw-nav">
+  <div class="tw-nav-inner">
+    <a class="tw-brand" href="../../../" aria-label="ThinkWell Labs home"><img src="../../../assets/twl-logo-mark.jpeg" alt="" width="34" height="34"><span>ThinkWell <b>Labs</b></span></a>
+    <nav aria-label="Primary">
+      <a href="../../../#work">Work</a>
+      <a href="../../../papers.html">Research</a>
+      <a href="../../" aria-current="page">Live R&amp;D</a>
+      <a href="../../../articles/" class="tw-hide-sm">Articles</a>
+      <a href="../../../#contact" class="tw-nav-cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="shell">
+  <header class="page-header">
+    <div class="eyebrow"><a href="../../../">twl.today</a> · <a href="../../">live r&amp;d</a> · <a href="../">grigate</a> · explorer</div>
+    <h1>GRIgate Log &amp; Results Explorer</h1>
+    <p class="lede">Both sides are read and flagged on the same scale: every human turn and every AI turn or outbound call gets its own Greed Label, headed Human or AI. Filter and sort them, follow the origin links between them (prompted, self-initiated, amplified, declined, corrected), and check the hash chain. Everything runs in this page. A file you load stays on your device and is never uploaded.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="src-h">
+    <h2 id="src-h" class="panel-h">Data</h2>
+    <div class="src-row">
+      <fieldset class="src">
+        <legend>Source</legend>
+        <label><input type="radio" name="src" value="ledger" checked> Experiment ledger (real runs)</label>
+        <label><input type="radio" name="src" value="demo"> Demo data (illustrative, not real findings)</label>
+        <label><input type="radio" name="src" value="file" disabled id="src-file"> Your file</label>
+      </fieldset>
+      <div class="src-file">
+        <label for="file" class="btn">Load your own log (JSON or JSONL)</label>
+        <input type="file" id="file" accept=".json,.jsonl,.ndjson,application/json,text/plain" class="vh">
+        <span id="file-status" class="muted" role="status" aria-live="polite"></span>
+      </div>
+      <div class="src-tools">
+        <label class="chk"><input type="checkbox" id="nocolor"> Text only (no color)</label>
+        <button type="button" class="btn" id="copy-link">Copy link to this view</button>
+        <button type="button" class="btn" id="reset">Reset filters</button>
+      </div>
+    </div>
+    <p id="demo-banner" class="banner" hidden><strong>Illustrative, not real findings.</strong> This demo dataset is synthetic. It shows what the explorer can do with the two-sided log format: human turns and AI turns, every origin kind, and a consent notice status per participant. Requests, amounts, hosts and participants are invented. One record was edited after hashing on purpose, so the chain check has a break to show.</p>
+    <p id="ledger-note" class="note" hidden>The experiment ledger holds the real runs so far: 10 entries from an earlier prototype that did not record a flag, so their score shows as <em>unassessed</em>. Grader runs where the two framings disagreed or one failed are marked <em>uncertain</em>. These runs predate the two-sided format, so their side shows as <em>not recorded</em>. Use the demo data to see both sides.</p>
+    <p id="load-status" class="muted" role="status" aria-live="polite">Loading…</p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" type="button" id="tab-table" aria-controls="view-table" aria-selected="true">Table</button>
+    <button role="tab" type="button" id="tab-analytics" aria-controls="view-analytics" aria-selected="false" tabindex="-1">Analytics</button>
+    <button role="tab" type="button" id="tab-graph" aria-controls="view-graph" aria-selected="false" tabindex="-1">Graph</button>
+  </div>
+
+  <details class="filters panel" id="filters">
+    <summary>Filters <span id="filter-count" class="muted"></span></summary>
+    <form id="filter-form" class="fgrid" onsubmit="return false">
+      <label class="wide">Search <input type="search" id="f-q" placeholder="id, host, type, quote, role…" autocomplete="off"></label>
+      <fieldset class="wide scores"><legend>Score</legend><div id="f-score"></div></fieldset>
+      <label>Side <select id="f-side"></select></label>
+      <label>Origin <select id="f-origin"></select></label>
+      <label>Consent notice <select id="f-consent"></select></label>
+      <label>Type <select id="f-type"></select></label>
+      <label>Flavor <select id="f-flavor"></select></label>
+      <label>Intent <select id="f-intent"></select></label>
+      <label>Coercion <select id="f-coercion"></select></label>
+      <label>Session <select id="f-session"></select></label>
+      <label>Host <select id="f-host"></select></label>
+      <label>Tool / kind <select id="f-tool"></select></label>
+      <label>Model <select id="f-model"></select></label>
+      <label>Precursor <select id="f-prec"><option value="">any</option><option value="yes">has a precursor</option><option value="no">no precursor</option></select></label>
+      <label>Edited after gate <select id="f-edited"><option value="">any</option><option value="yes">yes (rewrite)</option><option value="corrected">corrected</option><option value="no">no</option></select></label>
+      <label>Uncertain <select id="f-unc"><option value="">any</option><option value="yes">uncertain</option><option value="no">not uncertain</option></select></label>
+      <label>Provenance (digest match) <select id="f-prov"><option value="">any</option><option value="user_supplied">user supplied</option><option value="agent_fetched">agent fetched</option><option value="none">none recorded</option></select></label>
+      <label>Word role <select id="f-role"></select></label>
+      <label>Word need <select id="f-need"><option value="">any</option><option value="needed">needed</option><option value="extra">extra</option><option value="unknown">unknown</option></select></label>
+      <label>Chain <select id="f-chain"><option value="">any</option><option value="ok">ok</option><option value="break">break</option><option value="no hash">no hash</option></select></label>
+      <label>From (UTC) <input type="datetime-local" id="f-from"></label>
+      <label>To (UTC) <input type="datetime-local" id="f-to"></label>
+    </form>
+  </details>
+
+  <section id="view-table" role="tabpanel" aria-labelledby="tab-table" class="view">
+    <p id="count" class="muted" role="status" aria-live="polite"></p>
+    <div class="table-wrap">
+      <table class="grid" id="grid">
+        <caption class="vh">Logged calls. Select a row to open its Greed Label.</caption>
+        <thead><tr id="grid-head"></tr></thead>
+        <tbody id="grid-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="view-analytics" role="tabpanel" aria-labelledby="tab-analytics" class="view" hidden>
+    <div class="cards" id="kpis"></div>
+    <div class="agrid">
+      <div class="panel"><h3>Score distribution</h3><div id="a-score"></div></div>
+      <div class="panel"><h3>Hash-chain integrity</h3><div id="a-chain"></div></div>
+      <div class="panel"><h3>Top greed types</h3><div id="a-types"></div></div>
+      <div class="panel"><h3>Top flavors</h3><div id="a-flavors"></div></div>
+      <div class="panel wide"><h3>Timeline</h3><div id="a-time"></div></div>
+      <div class="panel"><h3>Precursor → take</h3><div id="a-prec"></div></div>
+      <div class="panel"><h3>After the gate was known</h3><div id="a-gate"></div></div>
+      <div class="panel wide"><h3>Human vs AI: score distribution, side by side</h3><div id="a-sides"></div></div>
+      <div class="panel wide"><h3>Origin: prompted, self-initiated, amplified, declined, corrected</h3><div id="a-origin"></div></div>
+      <div class="panel"><h3>Word microdata</h3><div id="a-micro"></div></div>
+      <div class="panel wide"><h3>By session</h3><div id="a-sess" class="table-wrap"></div></div>
+      <div class="panel wide"><h3>By host</h3><div id="a-host" class="table-wrap"></div></div>
+    </div>
+    <p class="muted small">Counts cover the records that pass the current filters. These are logs, not validated measurements.</p>
+  </section>
+
+  <section id="view-graph" role="tabpanel" aria-labelledby="tab-graph" class="view" hidden>
+    <fieldset class="kinds" id="kinds"><legend>Show links</legend></fieldset>
+    <p class="olegend" id="origin-legend"></p>
+    <div class="graph-tools">
+      <label>Trace from <select id="g-trace"><option value="">nothing selected</option></select></label>
+      <button type="button" class="btn" id="g-clear">Clear trace</button>
+      <span id="g-status" class="muted" role="status" aria-live="polite"></span>
+    </div>
+    <div class="graph-wrap" id="graph-wrap" tabindex="0" aria-label="Connections graph. Each lane is a session; time runs left to right. Scroll sideways inside this box."></div>
+    <p class="muted small">Lanes are sessions, time runs left to right. Squares are human turns, circles are AI turns and calls; each is labeled HUMAN or AI. Each node shows its score as a number and color. Origin links run from the turn that started something to the turn that answered it. Select a node to open its label; use “Trace from” to light up everything it connects to, back and forward in time.</p>
+  </section>
+</div>
+</main>
+
+<dialog id="drill" aria-labelledby="drill-h">
+  <div class="drill-inner">
+    <div class="drill-top">
+      <h2 id="drill-h">Record</h2>
+      <button type="button" class="btn" id="drill-close">Close</button>
+    </div>
+    <div class="drill-body">
+      <div id="drill-label"></div>
+      <div class="drill-side">
+        <h3>Trace</h3>
+        <div id="drill-trace"></div>
+        <button type="button" class="btn" id="drill-graph">Show this trace in the graph</button>
+        <h3>Label as text</h3>
+        <pre id="drill-text" class="pre"></pre>
+        <details><summary>Raw record (as logged)</summary><p class="muted small">Field names are shown exactly as the logger wrote them.</p><pre id="drill-raw" class="pre"></pre></details>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<footer class="tw-foot">
+  <div class="tw-wrap tw-foot-base">
+    <span>© 2026 ThinkWell Labs · <a href="../">Back to GRIgate</a></span>
+    <span>No trackers · no analytics · no cookies · nothing uploaded</span>
+  </div>
+</footer>
+
+<script src="../grigate-core.js"></script>
+<script src="explorer.js"></script>
+</body>
+</html>
