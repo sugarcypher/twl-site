@@ -171,6 +171,10 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--bg-rise); p
 
 <p>Some of this is breaking; the <a href="https://github.com/sugarcypher/acepasteINGRESS/blob/main/CHANGELOG.md" rel="noopener">changelog</a> lists each change and how to migrate.</p>
 
+<h2>Optional Pro Rules (0.12.1)</h2>
+
+<p>Version 0.12.1, also released on 2026-12-05, adds Pro Rules: an optional $5/month subscription, <a href="https://buy.polar.sh/polar_cl_PCZy0HtCoxsa6D4117hpLRJZUApPjaXcuVIB73E4un5" rel="noopener">sold through Polar</a>, to a signed feed of extra detection rules from ThinkWell Labs that the gate checks once a day. A Pro rule can only add a finding or raise a verdict, never lower one. The free tool stays free and complete, and without a license key it contacts nothing new. The feed is new: version 1 is a small, example-grade set that hasn't been reviewed outside the lab, and new versions are published by hand. Free detection is unchanged from 0.11.1, and we don't claim Pro Rules improve the figures below. <a href="https://github.com/sugarcypher/acepasteINGRESS/blob/main/docs/pro-rules.md" rel="noopener">How Pro Rules work</a>.</p>
+
 <h2>Beyond the gate (0.10.0)</h2>
 
 <p>Web pages aren't the only thing an agent trusts. Version 0.10.0 added checks for the rest:</p>
@@ -186,11 +190,11 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--bg-rise); p
 
 <h2>Install</h2>
 
-<p>It works with MCP agents such as Claude Desktop, Claude Code and Cursor, which get <code>ingress_fetch</code> and <code>ingress_scan</code> tools. To try it from a terminal: <code>npx @acepaste/ingress https://example.com</code>. It runs on your own machine or server; no ThinkWell Labs service sits in the loop, and your logs and receipts stay with you.</p>
+<p>It works with MCP agents such as Claude Desktop, Claude Code and Cursor, which get <code>ingress_fetch</code> and <code>ingress_scan</code> tools. To try it from a terminal: <code>npx @acepaste/ingress https://example.com</code>. It runs on your own machine or server; no ThinkWell Labs service sits between your agent and the web, and your logs and receipts stay with you. The current version is 0.12.1.</p>
 
 <h2>Measured, honestly</h2>
 
-<p>On a sealed test of 1,002 attacks it had never seen (Hidden Injection Bench held-out-v2, scored once), version 0.11.0, released on npm on 2026-11-28, caught 60.1% of attacks and 63.8% of truly hidden ones, with 0 false alarms on the 1,002 benign items in that sealed set. Version 0.10.0 caught 35.5% and 28.1%, with 4.8% false alarms. Version 0.12.0 changes no detector, so these figures still describe it. HIB and Ingress have the same author; the <a href="https://github.com/sugarcypher/acepasteINGRESS/blob/main/docs/HIB-RESULTS-fixes.md" rel="noopener">full results, intervals and method</a> are on GitHub.</p>
+<p>On a sealed test of 1,002 attacks it had never seen (Hidden Injection Bench held-out-v2, scored once), version 0.11.0, released on npm on 2026-11-28, caught 60.1% of attacks and 63.8% of truly hidden ones, with 0 false alarms on the 1,002 benign items in that sealed set. Version 0.10.0 caught 35.5% and 28.1%, with 4.8% false alarms. Versions 0.12.0 and 0.12.1 change no free detector, so these figures still describe them. HIB and Ingress have the same author; the <a href="https://github.com/sugarcypher/acepasteINGRESS/blob/main/docs/HIB-RESULTS-fixes.md" rel="noopener">full results, intervals and method</a> are on GitHub.</p>
 
 <p>On its own self-built test corpus (version 0.9.1): 90 of 90 attacks refused, 48 of 48 ordinary documents passed clean, 3 of 3 ambiguous documents held as suspect, never hostile, with a median analysis time of 0.3 milliseconds. Those are regression figures on fixtures written for the project, not a claim about the open web.</p>
 
