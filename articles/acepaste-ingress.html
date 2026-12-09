@@ -15,7 +15,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://twl.today/articles/acepaste-ingress.html">
 <meta property="og:image" content="https://twl.today/assets/twl-logo.jpeg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Prompt Injection From Web Pages: A Gate Before Your Agent", "description": "If your AI agent reads the web, any page can talk to it. The page you see and the page your agent reads aren't always the same: text pushed off screen, colored to match the background, tucked into attributes and comments, or written in invisible characters.", "url": "https://twl.today/articles/acepaste-ingress.html", "author": {"@type": "Person", "name": "Briar Morgan Greenway"}, "publisher": {"@type": "Organization", "name": "ThinkWell Labs", "url": "https://twl.today/"}, "datePublished": "2026-11-21", "dateModified": "2026-12-05"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Prompt Injection From Web Pages: A Gate Before Your Agent", "description": "If your AI agent reads the web, any page can talk to it. The page you see and the page your agent reads aren't always the same: text pushed off screen, colored to match the background, tucked into attributes and comments, or written in invisible characters.", "url": "https://twl.today/articles/acepaste-ingress.html", "author": {"@type": "Person", "name": "Briar Morgan Greenway"}, "publisher": {"@type": "Organization", "name": "ThinkWell Labs", "url": "https://twl.today/"}, "datePublished": "2026-11-21", "dateModified": "2026-12-09"}</script>
 <link rel="stylesheet" href="../assets/chrome.css">
 <style>
 :root {
@@ -174,6 +174,12 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--bg-rise); p
 <h2>Optional Pro Rules (0.12.1)</h2>
 
 <p>Version 0.12.1, also released on 2026-12-05, adds Pro Rules: an optional $5/month subscription, <a href="https://buy.polar.sh/polar_cl_PCZy0HtCoxsa6D4117hpLRJZUApPjaXcuVIB73E4un5" rel="noopener">sold through Polar</a>, to a signed feed of extra detection rules from ThinkWell Labs that the gate checks once a day. A Pro rule can only add a finding or raise a verdict, never lower one. The free tool stays free and complete, and without a license key it contacts nothing new. The feed is new: version 1 is a small, example-grade set that hasn't been reviewed outside the lab, and new versions are published by hand. Free detection is unchanged from 0.11.1, and we don't claim Pro Rules improve the figures below. <a href="https://github.com/sugarcypher/acepasteINGRESS/blob/main/docs/pro-rules.md" rel="noopener">How Pro Rules work</a>.</p>
+
+<h2>New rules and checks (0.13.0)</h2>
+
+<p>Version 0.13.0, released on 2026-12-09, adds two rules. One reads text that tells an agent to download a file and run it (<code>curl</code> then <code>chmod +x</code>, a pipe to a shell, a decoded blob written and run). The other flags content that points an agent's LLM API at another host (<code>ANTHROPIC_BASE_URL</code>, <code>OPENAI_BASE_URL</code> and similar), and <code>ingress audit</code> now reports such overrides on your own machine. Both rules were tested only on test cases the author wrote and on development data, where false alarms on normal pages did not change (12 of 2,880); the results below were measured with the earlier rules and do not include them.</p>
+
+<p>It also adds receipt chain anchors (<code>ingress anchor</code>), so deleting the newest receipts shows against an anchor kept off the machine; checks on what MCP tools return (<code>ingress mcpscan result</code>); and <code>reposcan</code> reading <code>SKILL.md</code> and <code>llms.txt</code>. Two changes can break scripts: <code>ingress approval-keygen</code> now writes the private key to a file instead of printing it, and <code>mcpscan --connect</code> no longer passes your environment variables to the servers it scans unless you list them.</p>
 
 <h2>Beyond the gate (0.10.0)</h2>
 
