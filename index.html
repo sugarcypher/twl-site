@@ -160,8 +160,8 @@
         <div class="body">
           <p class="tag"><span class="badge">Live</span> AI security · 3 npm packages</p>
           <h3>AcePaste Ingress</h3>
-          <p>Stands at the door between the web and your AI. Every page is checked before the AI reads it, for hidden text, invisible characters, look-alike letters and content shown only to AI. What it finds is refused, logged and given a hash-chained receipt. Now with scanners for MCP servers, repos, packages and files.</p>
-          <p>Version 0.12.0 is a security release: only a person can release withheld content, out of band, and logs keep digests instead of payloads. Detection is unchanged from 0.11, which caught 60.1% of 1,002 unseen attacks with no false alarms on the sealed set (0.10.0: 35.5%). It misses most plainly visible injections, so use it alongside model-side defenses and least-privilege tools.</p>
+          <p>Stands at the door between the web and your AI. Every page is checked before the AI reads it, for hidden text, invisible characters, look-alike letters and content shown only to AI user agents. What it finds is refused, logged and given a hash-chained receipt. Now with scanners for MCP servers, repos, packages and files.</p>
+          <p>Version 0.12.0 is a security release: only a person can release withheld content, out of band, and logs keep digests instead of payloads. Detection is unchanged from 0.11, which caught 63.8% of truly hidden attacks (60.1% of 1,002 unseen attacks) with no false alarms on the sealed set (0.10.0: 28.1% and 35.5%). About one hidden injection in three still gets through, and both test sets have the same author, so real pages will probably raise more false alarms. It misses most plainly visible injections and text that scripts add after the page loads, so use it alongside model-side defenses and least-privilege tools.</p>
           <p class="pkgs">Free on npm as <code>@acepaste/ingress</code>, <code>ingress-http</code> and <code>ingress-mcp</code>. Full results and method at acepaste.xyz/ingress.</p>
           <span class="url">acepaste.xyz/ingress ↗</span>
         </div>
