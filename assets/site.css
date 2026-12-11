@@ -134,6 +134,7 @@ div.card:hover { transform: none; box-shadow: none; }
 .card .body { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .card .tag { font: 600 11.5px/1.3 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .badge { background: var(--ink); color: var(--yellow); padding: 3px 7px; letter-spacing: 0.1em; }
+.p-tag .badge { margin-right: 8px; font-size: 10.5px; }
 .card h3 { font-size: 26px; letter-spacing: -0.03em; }
 .card p { color: var(--ink-2); font-size: 15.5px; }
 .card .pkgs { font-size: 14px; color: var(--ink-3); }

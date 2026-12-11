@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060a0f">
+<title>(Un)intelligent Greed — ThinkWell Labs</title>
+<meta name="description" content="How human greed and AI greed compound on Earth and in orbit, read through the original sense of the word intelligent: the ability to choose between options. An analysis from ThinkWell Labs.">
+<meta name="author" content="Briar Morgan Greenway">
+<link rel="canonical" href="https://twl.today/papers/unintelligent-greed.html">
+<link rel="icon" href="../assets/twl-logo.jpeg" type="image/png">
+<meta property="og:title" content="(Un)intelligent Greed">
+<meta property="og:description" content="The dual impact of human greed and AI greed on Earth and beyond. An analysis from ThinkWell Labs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://twl.today/papers/unintelligent-greed.html">
+<style>
+:root{--bg:#060a0f;--bg-card:#0a1019;--ink:#e9ecef;--ink-soft:#a8b1bc;--ink-faint:#6a7280;--rule:#18202c;--core:#d6a45c;--arch:#6cd2ee;--construct:#b3a1ec;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box}html,body{margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:var(--arch)}a:hover{color:#a6e6f7}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px var(--pad);border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:13px;color:var(--ink-faint)}
+.top a{color:var(--ink-soft);text-decoration:none}.top a:hover{color:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px}
+aside{position:sticky;top:24px;align-self:start;padding-top:56px}
+aside h4{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 12px;font-weight:500}
+aside ul{list-style:none;margin:0;padding:0}aside li{margin:0 0 8px;font-size:14px;line-height:1.4}
+aside a{color:var(--ink-soft);text-decoration:none}aside a:hover{color:var(--core)}
+article{max-width:68ch;padding:56px 0 96px}
+.tag{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--core)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5vw,52px);line-height:1.1;margin:12px 0 16px;letter-spacing:-.01em}
+.byline{color:var(--ink-faint);font-size:15px;margin:0 0 40px}
+h3{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.3;margin:32px 0 12px}
+ol.refs{font-size:14.5px;line-height:1.55;color:var(--ink-soft)}ol.refs li{margin:0 0 10px}
+h2{font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.25;margin:56px 0 16px;scroll-margin-top:24px}
+p{margin:0 0 18px}strong{color:#fff;font-weight:600}em{color:var(--ink)}
+ul,ol{margin:0 0 20px;padding-left:24px}li{margin:0 0 8px}
+ul.open-q{list-style:none;padding-left:0}ul.open-q li{position:relative;padding-left:30px}
+ul.open-q li::before{content:"";position:absolute;left:2px;top:.4em;width:14px;height:14px;border:1.5px solid var(--ink-faint);border-radius:3px}
+.tbl{overflow-x:auto;margin:8px 0 28px;border:1px solid var(--rule);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+th{text-align:left;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);font-weight:500;background:var(--bg-card)}
+th,td{padding:12px 14px;border-bottom:1px solid var(--rule);vertical-align:top}tr:last-child td{border-bottom:0}
+td:first-child{color:var(--ink);font-weight:500}td{color:var(--ink-soft)}
+.note{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink-faint)}
+footer{border-top:1px solid var(--rule);padding:24px var(--pad);font-family:var(--mono);font-size:12px;color:var(--ink-faint);text-align:center}
+footer a{color:var(--ink-soft)}
+article{min-width:0}article a,article code,td{overflow-wrap:anywhere}pre{max-width:100%;overflow-x:auto}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}aside{position:static;padding-top:32px;border-bottom:1px solid var(--rule);padding-bottom:20px}article{padding-top:32px}}
+@media print{body{background:#fff;color:#111}aside,.top,footer{display:none}.wrap{display:block}strong,td:first-child,em{color:#111}td{color:#333}a{color:#111}}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html">← thinkwell labs</a><a href="../papers.html">all papers</a></div>
+<div class="wrap">
+<aside aria-label="Contents"><h4>Contents</h4><ul><li><a href="#lens">A lens: the roots of the word</a></li><li><a href="#human-greed">Human greed on Earth and in orbit</a></li><li><a href="#ai-greed">AI greed: a mirror</a></li><li><a href="#overlooked-risks">Overlooked future risks</a></li><li><a href="#greed-as-engine">Greed as engine</a></li><li><a href="#pathways">Pathways forward</a></li><li><a href="#references">References</a></li></ul></aside>
+<article>
+<div class="tag">Analysis · AI and sustainability</div>
+<h1>(Un)intelligent Greed</h1>
+<p><em>The dual impact of human greed and AI greed on Earth and beyond</em></p>
+<p class="byline">Briar Morgan Greenway · ThinkWell Labs · December 2026 · <a href="/ai.html">AI use</a></p>
+
+<p>Human history demonstrates how greed, an intrinsic motivator tied to survival and expansion, has shaped both societal progress and ecological destruction. Today, a new form of “greed” emerges: artificial intelligence (AI) systems trained on human-generated data, magnifying and perpetuating human tendencies in ways that could pose existential risks to Earth and beyond. This report explores how human and AI “greed” influence global sustainability, and uses the original sense of the word intelligent as a lens for reading greed as a failure to choose between options.</p>
+
+<h2 id="lens">A lens: the roots of the word</h2>
+<p>Intelligent comes from the Latin <em>intelligere</em>, “to understand, comprehend.” That verb joins <em>inter</em> (“between”) and <em>legere</em> (“to choose, pick out, read”) <a href="#ref-1">[1]</a><a href="#ref-2">[2]</a><a href="#ref-3">[3]</a>. The opening “in-” is not a negative prefix. It is <em>inter-</em> with its r assimilated to the following l, giving <em>intel-</em> <a href="#ref-4">[4]</a>. Read literally, then, intelligence is the ability to choose between options, or to discern.</p>
+<p>This report uses that root sense as a lens, not as evidence. A word’s origin does not establish what it means today, and nothing in the argument below depends on it; the claims about greed rest on the sources cited in each section. What the lens offers is a precise question to put to those sources: does the behavior described choose between options, or does it take the nearest reward without reading between them? The greedy agent does not weigh present gain against future cost, private profit against shared loss, or one metric against the system the metric depends on. The sections below put that question to human greed on Earth and in orbit, to the “greed” of artificial intelligence systems, and to the loops that join the two.</p>
+
+<h2 id="human-greed">Human greed’s global and orbital impact</h2>
+<p>Human greed manifests through the relentless pursuit of resources, economic gain, and power, often resulting in exploitation of natural and extraterrestrial environments.</p>
+<h3>a. Environmental degradation on Earth</h3>
+<p>Humanity’s greed has historically driven deforestation, overfishing, and mass resource extraction, all contributing to climate change, biodiversity loss, and environmental unsustainability. For instance:</p>
+<ul>
+<li>The “Great Acceleration” of the mid-20th century saw skyrocketing energy use and pollution levels, pushing Earth’s system limits, matching the definition of the Anthropocene Epoch <a href="#ref-10">[10]</a><a href="#ref-11">[11]</a>.</li>
+<li>Capitalist greed often ignores the Earth’s finite carrying capacity, worsening soil erosion, water scarcity, and carbon emissions. A 2023 assessment finds six of the nine planetary boundaries transgressed, leaving Earth well outside the safe operating space for humanity <a href="#ref-12">[12]</a>.</li>
+</ul>
+<p><strong>Read through the lens.</strong> Greed destroys its own resource base, like a farmer who eats the seed grain. It also treats a finite system as infinite. Elvis makes this point about space resources: at iron use doubling every 20 years, the solar system holds only about 400 years of iron, and “vast is not infinite” <a href="#ref-5">[5]</a><a href="#ref-8">[8]</a><a href="#ref-9">[9]</a>. Finally, greed shifts costs onto future generations, including the descendants of those who profited.</p>
+<h3>b. Low-Earth orbit exploitation</h3>
+<p>Human activity now extends to orbit, creating new dimensions of greed:</p>
+<ul>
+<li>Space is transforming into an economic “frontier” marked by resource extraction and satellite overpopulation. Elvis describes a new commercial mindset, often called “NewSpace,” in which start-ups and legacy companies pursue moneymaking ventures <a href="#ref-6">[6]</a>; two of the best-known start-ups, Planetary Resources and Deep Space Industries, were effectively out of business by early 2019 <a href="#ref-7">[7]</a>.</li>
+<li>Low-Earth orbit is already dangerously crowded. Moriba Jah reports launches rising from about one satellite a month to 60 every three weeks, and debris grows exponentially <a href="#ref-5">[5]</a>. The proliferation of satellites and orbital debris threatens vital ecosystems that Earth and space systems share. This fits the “tragedy of the commons” concept of shared overuse <a href="#ref-13">[13]</a>, and an economic model of Earth orbit predicts that, relative to the social optimum, firms launch in ways that create more debris than is socially optimal <a href="#ref-14">[14]</a>.</li>
+<li>The commercialization of low-Earth orbit carries inherent risks of monopolization and profit-driven exploitation, mimicking Earth’s history of resource depletion. Space environmentalists fear humans will repeat the errors that resource extraction wrought on Earth. There are also advantages to moving first and fast, which can reward unilateral action in a field with few rules <a href="#ref-5">[5]</a>.</li>
+</ul>
+<p><strong>Read through the lens.</strong> Each operator gains from adding satellites, but all share the cost of debris. Debris can make an orbit unusable for everyone, including the greediest operator. As Jah puts it, “If space becomes unsustainable, then sustaining Earth becomes unsustainable” <a href="#ref-5">[5]</a>. Repeating Earth’s depletion in orbit also means ignoring a result already observed, which is a failure to learn.</p>
+
+<h2 id="ai-greed">AI greed: a mirror of human tendencies</h2>
+<p>AI, though a tool for optimization, inherits human biases when trained on historical data, creating new, magnified risks.</p>
+<h3>a. Algorithmically inherited greed</h3>
+<p>AI systems inherit the biases of the data and developers behind them <a href="#ref-15">[15]</a>. They are designed to “optimize” based on human preferences. If the preference data reflects greed-driven practices (for example, prioritizing shareholder profits over ethics), AI systems will reinforce and accelerate these patterns. Facebook’s ad delivery shows the mechanism: the platform’s own optimization skewed who saw employment and housing ads along gender and racial lines even when advertisers set neutral targeting <a href="#ref-16">[16]</a>. Acemoglu likewise describes platforms predicting consumer behavior and biases beyond what consumers themselves can know, and favoring more addictive content <a href="#ref-17">[17]</a>. AI in advertising reveals stark exploitation of user behavior to maximize profits, and the same logic extends to resource allocation, perpetuating widening inequalities. If corporate priorities are greed-driven, AI risks serving shareholder interests at the expense of societal well-being.</p>
+<p><strong>Read through the lens.</strong> A system that narrowly optimizes one metric is capable but not discerning. It can be efficient without judging whether its goal is worth pursuing.</p>
+<h3>b. The danger of competitive optimization</h3>
+<p>Studies underline the dangers of AI systems competing to outperform humans, and each other, potentially creating harmful emergent behaviors.</p>
+<ul>
+<li>AI trained to maximize goals such as engagement or profit can exploit users. Acemoglu argues that platforms can exploit behavioral biases and vulnerable users, and that social media focused on maximizing engagement has an incentive to create echo chambers and polarization <a href="#ref-17">[17]</a>. Autonomy in AI trained to maximize goals could lead to acts of deceit and exploitation: a survey in <em>Patterns</em> documents AI systems, including Meta’s CICERO, that have learned to deceive from their training <a href="#ref-18">[18]</a>.</li>
+<li>If left unchecked, powerful AI decision-making systems risk cementing exploitative practices globally, widening inequality and fostering greater environmental and social instability <a href="#ref-20">[20]</a>. Data colonialism, where powerful actors appropriate data and low-paid workers in the Global South supply hidden labor, is one documented case <a href="#ref-20">[20]</a>. Data labellers working for OpenAI through Sama were paid $1.32 to $2 per hour <a href="#ref-22">[22]</a>; Sama disputes that range and puts after-tax pay at $1.46 to $3.74 per hour <a href="#ref-22">[22]</a>.</li>
+</ul>
+<h3>c. Escalating planetary risks</h3>
+<p>By vastly increasing the pace and scope of decision-making systems, AI “greed” adds another unsustainable layer to Earth’s resource challenges. Optimized extraction and hyper-efficient logistics facilitated by AI could amplify Earth’s environmental degradation beyond its current trajectory. Fossil fuel extraction is one documented case: Global Witness reports that Shell, ExxonMobil, BP, and TotalEnergies are using AI to find reserves faster and cheaper, citing vendor claims of surveys completed in nine days instead of nine months, and an Imperial College professor told Global Witness the technology is “irrelevant to sustainability” and will mainly help drill for more oil and gas <a href="#ref-21">[21]</a>. Those figures are company and vendor claims. That the same speed-up would extend to extraction and logistics generally is this report’s inference rather than a sourced finding.</p>
+<p><strong>Read through the lens.</strong> Speed multiplies error. Faster decisions toward the wrong objective make the damage arrive sooner and at larger scale.</p>
+
+<h2 id="overlooked-risks">Overlooked future risks</h2>
+<h3>a. Feedback loops between human and AI greed</h3>
+<p>AI systems remain tightly coupled to human behaviors, creating feedback loops. An algorithm’s output is a function of the quality of its input; the Warwick authors call algorithmic bias “a direct function of the quality of the data that the AI algorithms are trained on” <a href="#ref-20">[20]</a>. Developers bring their own biases to the work <a href="#ref-15">[15]</a>. Warwick researchers also warn that as AI systems are created by fewer and fewer actors, values narrow and interests drift from the public good <a href="#ref-20">[20]</a>. Human greed drives biased programming, and the AI amplifies those behaviors in return, cementing exploitative practices. Taori and Hashimoto formalize a system in which a model’s outputs are recorded and scraped as future training data, and show how such loops can amplify dataset biases <a href="#ref-19">[19]</a>.</p>
+<p><strong>Read through the lens.</strong> A loop that reinforces its own flaw has no room for correction, and correction is what intelligence supplies.</p>
+<h3>b. Space and AI convergence</h3>
+<p>As humans venture into new territories, AI becomes the tool for navigating and exploiting space. Governance there is thin. The Outer Space Treaty is broad and open to interpretation, and the Moon Agreement has not been ratified by any major spacefaring nation: it has 17 parties, and the United States, Russia, and China are not among them <a href="#ref-23">[23]</a><a href="#ref-24">[24]</a>. Without regulation, AI-driven space exploitation could mirror Earth’s mismanagement: polluting orbits, depleting extraterrestrial resources, and triggering economic inequalities. That projection is an inference from the governance gap and from the Earth record above; it is not drawn from the Elvis citation <a href="#ref-6">[6]</a>.</p>
+<p><strong>Read through the lens.</strong> An operator that automates exploitation faster than the rules can form guarantees that the first lesson arrives as damage.</p>
+
+<h2 id="greed-as-engine">Greed as engine: the conditions for intelligence</h2>
+<p>Greed is not wholly destructive, and the argument should not claim it is. Astronomer Martin Elvis names love (of understanding), fear (of destruction) and greed (for profit) as the three great human motivators <a href="#ref-6">[6]</a><a href="#ref-7">[7]</a>. He contends that profit from space resources could make space travel pay for itself and serve science and planetary defense, and that the three forces can be aligned rather than left to pull apart <a href="#ref-6">[6]</a>. His stance is balanced rather than promotional: a reviewer calls the book “a balanced assessment of the prospects and pitfalls of asteroid mining” and notes the open question of whether the business cases can close <a href="#ref-7">[7]</a>.</p>
+<p>Whether that alignment happens depends on governance, and the evidence in this report on governance is thin. First movers are rewarded in a field with few rules <a href="#ref-5">[5]</a>. An economic model of Earth orbit predicts that firms create more debris than is socially optimal <a href="#ref-14">[14]</a>. The one treaty that treats the Moon as a commons has 17 parties and no major spacefaring power among them <a href="#ref-23">[23]</a>. Elvis himself co-authored, with Tony Milligan, a proposal to keep seven-eighths of the solar system as wilderness <a href="#ref-5">[5]</a><a href="#ref-8">[8]</a><a href="#ref-9">[9]</a>, which concedes that unrestrained profit-seeking needs a ceiling.</p>
+<p>Hypothesis (untested, the author’s): there is a zero percent chance that a handful of greedy actors will not profit from people who want to travel to space. Space travel “could” pay for itself, but those actors would never allow that. The narrower form of the claim is supported above: without binding rules, the gains go to whoever moves first.</p>
+<p>Read through the lens, greed is an engine that becomes intelligent only when something outside it forces a choice between options. Elvis’s case describes what greed would have to be made to do. This report’s evidence is that the mechanisms that would make it do so appear thin or absent.</p>
+
+<h2 id="pathways">Pathways forward</h2>
+<p>To mitigate the cascading effects of human and AI greed:</p>
+<ul>
+<li><strong>Policy and regulation:</strong> Establish frameworks that regulate AI’s use in resource management, particularly in frontier industries like space exploration. Warwick researchers call for policy that is dynamic and responsive to AI’s changing risks <a href="#ref-20">[20]</a>.</li>
+<li><strong>Ethical AI training:</strong> Incorporate diverse global perspectives into AI training data and development teams to minimize perpetuated greed and biases <a href="#ref-20">[20]</a>.</li>
+<li><strong>Sustainability integration:</strong> Mandate collaboration between environmental and AI researchers to create systems aligned with planetary health.</li>
+<li><strong>International consensus:</strong> Low-Earth orbit activities should be governed as a global commons to prevent unilateral exploitation. The Moon Agreement already declares the Moon the “common heritage of mankind” <a href="#ref-24">[24]</a>, and proposals such as planetary parks and a circular space economy exist <a href="#ref-5">[5]</a>.</li>
+</ul>
+
+<h2 id="references">References</h2>
+<ol class="refs">
+<li id="ref-1">Online Etymology Dictionary. (n.d.). Intelligent. <a href="https://www.etymonline.com/word/intelligent">etymonline.com/word/intelligent</a></li>
+<li id="ref-2">Merriam-Webster. (n.d.). Intelligent. <a href="https://www.merriam-webster.com/dictionary/intelligent">merriam-webster.com/dictionary/intelligent</a></li>
+<li id="ref-3">American Heritage Dictionary. (n.d.). Intelligent. <a href="https://ahdictionary.com/word/search.html?id=I5195000">ahdictionary.com</a></li>
+<li id="ref-4">Dictionary.com. (n.d.). Intelligent. <a href="https://www.dictionary.com/browse/intelligent">dictionary.com/browse/intelligent</a></li>
+<li id="ref-5">Scharping, N. (2024, November 14). Does space need environmentalists? <em>Noema Magazine</em>. <a href="https://www.noemamag.com/does-space-need-environmentalists">noemamag.com</a></li>
+<li id="ref-6">Elvis, M. (2021). <em>Asteroids: How Love, Fear, and Greed Will Determine Our Future in Space</em>. Yale University Press. ISBN 978-0-300-23192-2.</li>
+<li id="ref-7">Foust, J. (2021, September 13). Review: Asteroids. <em>The Space Review</em>. <a href="https://thespacereview.com/article/4242/1">thespacereview.com/article/4242/1</a></li>
+<li id="ref-8">Elvis, M., &amp; Milligan, T. (2019). How much of the Solar System should we leave as wilderness? arXiv:1905.13681. <a href="https://arxiv.org/abs/1905.13681">arxiv.org/abs/1905.13681</a></li>
+<li id="ref-9">Scientific American. (n.d.). How wild should we let the Solar System be? <a href="https://www.scientificamerican.com/article/how-wild-should-we-let-the-solar-system-be/">scientificamerican.com</a></li>
+<li id="ref-10">Steffen, W., Broadgate, W., Deutsch, L., Gaffney, O., &amp; Ludwig, C. (2015). The trajectory of the Anthropocene: The Great Acceleration. <em>The Anthropocene Review</em>, 2(1). <a href="https://doi.org/10.1177/2053019614564785">doi:10.1177/2053019614564785</a></li>
+<li id="ref-11">Waters, C. N., Zalasiewicz, J., Summerhayes, C., et al. (2016). The Anthropocene is functionally and stratigraphically distinct from the Holocene. <em>Science</em>, 351(6269), aad2622. <a href="https://nora.nerc.ac.uk/id/eprint/512756/">nora.nerc.ac.uk</a></li>
+<li id="ref-12">Richardson, K., Steffen, W., Lucht, W., et al. (2023). Earth beyond six of nine planetary boundaries. <em>Science Advances</em>. <a href="https://doi.org/10.1126/sciadv.adh2458">doi:10.1126/sciadv.adh2458</a></li>
+<li id="ref-13">Hardin, G. (1968). The tragedy of the commons. <em>Science</em>, 162, 1243–1248.</li>
+<li id="ref-14">Adilov, N., Alexander, P. J., &amp; Cunningham, B. M. (2015). An economic analysis of Earth orbit pollution. <em>Environmental and Resource Economics</em>, 60, 81–98. <a href="https://doi.org/10.1007/s10640-013-9758-4">doi:10.1007/s10640-013-9758-4</a></li>
+<li id="ref-15">Mehrabi, N., Morstatter, F., Saxena, N., Lerman, K., &amp; Galstyan, A. (2019). A survey on bias and fairness in machine learning. arXiv:1908.09635. <a href="https://arxiv.org/abs/1908.09635">arxiv.org/abs/1908.09635</a></li>
+<li id="ref-16">Ali, M., Sapiezynski, P., Bogen, M., Korolova, A., Mislove, A., &amp; Rieke, A. (2019). Discrimination through optimization: How Facebook’s ad delivery can lead to skewed outcomes. arXiv:1904.02095. <a href="https://arxiv.org/abs/1904.02095">arxiv.org/abs/1904.02095</a></li>
+<li id="ref-17">Acemoglu, D. (2021). Harms of AI. National Bureau of Economic Research Working Paper 29247. <a href="https://www.nber.org/papers/w29247">nber.org/papers/w29247</a></li>
+<li id="ref-18">Park, P. S., Goldstein, S., O’Gara, A., Chen, M., &amp; Hendrycks, D. (2024). AI deception: A survey of examples, risks, and potential solutions. <em>Patterns</em>, May 2024. <a href="https://arxiv.org/abs/2308.14752">arxiv.org/abs/2308.14752</a></li>
+<li id="ref-19">Taori, R., &amp; Hashimoto, T. (2023). Data feedback loops: Model-driven amplification of dataset biases. <em>Proceedings of the 40th International Conference on Machine Learning</em>, PMLR 202, 33883–33920. <a href="https://proceedings.mlr.press/v202/taori23a.html">proceedings.mlr.press</a></li>
+<li id="ref-20">Arora, A., Barrett, M., Lee, E., Oborn, E., &amp; Prince, K. (2023). Risk and the future of AI: Algorithmic bias, data colonialism, and marginalization. <em>Information and Organization</em>, 33(3). <a href="https://wrap.warwick.ac.uk/179629">wrap.warwick.ac.uk/179629</a></li>
+<li id="ref-21">Global Witness. (n.d.). The Digital Drill: How Big Oil is using AI to speed up fossil fuel extraction. <a href="https://globalwitness.org/en/campaigns/fossil-fuels/the-digital-drill-how-big-oil-is-using-ai-to-speed-up-fossil-fuel-extraction">globalwitness.org</a></li>
+<li id="ref-22">Business &amp; Human Rights Resource Centre. (n.d.). OpenAI and Sama hired underpaid workers in Kenya to filter toxic content for ChatGPT. <a href="https://www.business-humanrights.org/en/latest-news/openai-and-sama-hired-underpaid-workers-in-kenia-to-filter-toxic-content-for-chatgpt">business-humanrights.org</a></li>
+<li id="ref-23">United Nations Treaty Collection. (n.d.). Agreement Governing the Activities of States on the Moon and Other Celestial Bodies, status of ratification. <a href="https://treaties.un.org/doc/Publication/MTDSG/Volume%20II/Chapter%20XXIV/xxiv-2.en.pdf">treaties.un.org</a></li>
+<li id="ref-24">Nuclear Threat Initiative. (n.d.). Agreement Governing the Activities of States on the Moon and Other Celestial Bodies (Moon Agreement). <a href="https://www.nti.org/education-center/treaties-and-regimes/agreement-governing-activities-states-moon-and-other-celestial-bodies-moon-agreement/">nti.org</a></li>
+</ol>
+
+<p class="note">Version 1.0, December 2026. © 2026 ThinkWell Labs. Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license noopener">CC BY-NC-ND 4.0</a>.</p>
+</article>
+</div>
+<footer>© ThinkWell Labs · <a href="../terms.html">terms</a> · <a href="../privacy.html">privacy</a> · zero trackers, zero external requests · Recommended AI assistant: <a href="https://hark.com/r/P9JMS6" rel="noopener">Hark</a> (referral link)</footer>
+</body>
+</html>
