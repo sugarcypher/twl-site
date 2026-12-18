@@ -52,6 +52,25 @@
 .counter:nth-child(10) { border-top-color: #a58cff; }
 .counter:nth-child(11) { border-top-color: #ff7a1a; }
 .counter:nth-child(12) { border-top-color: #19b9a8; }
+/* glimpse: the empty space right of the hero text previews whichever counter is hovered or focused */
+.glimpse { display: none; }
+@media (min-width: 820px) {
+  .glimpse { display: block; position: absolute; right: 0; bottom: 0; width: min(380px, 36vw); z-index: 2;
+    background: rgba(12,16,22,.78); border: 1px solid rgba(255,255,255,.16); border-top: 3px solid var(--g-tone, #3cc4f0);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 14px 14px 16px; color: #e8ecf1;
+    transition: opacity .2s ease, transform .2s ease; }
+  .glimpse .g-media { aspect-ratio: 16 / 10; background: #0b0f14 center / cover no-repeat; border: 1px solid rgba(255,255,255,.1); margin-bottom: 12px; display: grid; place-items: center; overflow: hidden; }
+  .glimpse .g-media img { width: 100%; height: 100%; object-fit: cover; }
+  .glimpse .g-media.contain img { object-fit: contain; padding: 10px; }
+  .glimpse .g-media.text { aspect-ratio: auto; min-height: 120px; padding: 18px; font: 600 19px/1.3 var(--serif, Georgia, serif); text-align: left; place-items: start; }
+  .glimpse .g-kicker { font: 600 11px/1 ui-monospace, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; color: #9aa3ae; margin: 0 0 6px; }
+  .glimpse h4 { margin: 0 0 6px; font-size: 18px; color: #fff; }
+  .glimpse p { margin: 0; font-size: 14px; line-height: 1.45; color: #c4cad3; }
+  .glimpse.is-idle .g-media { display: none; }
+  .glimpse.is-swap { opacity: .35; transform: translateY(4px); }
+  .hero-inner .hero-lede, .hero-inner .hero-title { max-width: min(36rem, calc(100% - min(380px, 36vw) - 32px)); }
+}
+@media (prefers-reduced-motion: reduce) { .glimpse { transition: none; } }
 .counter .lbl a:not(.counter-a) { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 </style>
 </head>
@@ -91,6 +110,12 @@
 <section class="hero" aria-label="Introduction">
   <canvas id="torus" aria-hidden="true"></canvas>
   <div class="wrap hero-inner">
+    <aside class="glimpse is-idle" aria-hidden="true">
+      <div class="g-media"></div>
+      <p class="g-kicker">Look inside</p>
+      <h4>Hover a number</h4>
+      <p>Each one opens on what it counts.</p>
+    </aside>
     <p class="eyebrow">ThinkWell Labs · independent research &amp; development laboratory · est. 2024</p>
     <h1 class="hero-title">
       Measuring what <span class="c-cyan">hasn&rsquo;t been measured</span>.
@@ -891,6 +916,100 @@
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(cv);
   }
   if (reduce) draw(4000); else requestAnimationFrame(loop);
+})();
+</script>
+
+<script>
+/* Counter glimpses: hovering or focusing a counter shows a sample of what it counts in the hero's empty corner. */
+(function () {
+  var g = document.querySelector('.glimpse');
+  if (!g || !matchMedia('(hover: hover)').matches && !matchMedia('(min-width: 820px)').matches) return;
+  var W = 'assets/work/';
+  var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  var fromList = function (sel, kicker) {
+    var items = [].slice.call(document.querySelectorAll(sel));
+    if (!items.length) return null;
+    var li = pick(items);
+    var t = li.querySelector('.p-title'), d = li.querySelector('.p-desc');
+    return { text: t ? t.textContent : '', kicker: kicker, title: t ? t.textContent : '', body: d ? d.textContent.split('. ')[0] + '.' : '' };
+  };
+  var SITES = [
+    ['acepaste.jpg', 'AcePaste', 'Strips invisible characters and hidden instructions from text before your AI reads it.'],
+    ['toroid.jpg', 'Toroid', 'Instruments for studying how institutions are drained from the inside.'],
+    ['psifiles-card.jpg', 'PsiFiles', 'A study of the apparatus that designs the public mind.'],
+    ['datacenterdumps.jpg', 'DataCenterDumps', 'Maps data center sites and the green space that stood there before.'],
+    ['errorfect.jpg', 'Errorfect', 'Disrupt a word to expose the standard hidden inside it.'],
+    ['polyhedral.svg', 'Polyhedral Minds', 'Your cognition, rendered as a personal polyhedron.', 1],
+    ['lucidlux.png', 'Lucid Lux', 'The lab\u2019s games shelf: Sches, TapBoom, Resonant, Batduko.'],
+    ['crushhh.jpg', 'Crushhh', 'Matches on compatibility, not looks. Photos stay hidden until both agree.'],
+    ['plus1.jpg', 'plus1', 'Platonic only: friends, never dates.'],
+    ['gizmorx.jpg', 'GizmoRx', 'House calls for your sick tech in Palm Springs.'],
+    ['arttra.svg', 'Arttra', 'Original and algorithmic art, previewed on your own wall.', 1],
+    ['sugarcypher.svg', 'SugarCypher', 'Exposes the sugar hiding in your groceries.', 1],
+    ['trackrsmackr.jpg', 'TrackRSmackR', 'Seals trackers in a vault and smashes them on a timer.']
+  ];
+  var site = function (k) { var x = pick(SITES); return { img: W + x[0], contain: x[3], kicker: k, title: x[1], body: x[2] }; };
+  var TOOLS = [
+    ['ingress-logo.webp', 'AcePaste Ingress', 'A gate between the web and your AI, with scanners for MCP servers, repos, packages and files.', 1],
+    ['sugarcypher.svg', 'SugarCypher receipt reader', 'Photograph a receipt and see the added sugar in everything you brought home.', 1],
+    ['datacenterdumps.jpg', 'DataCenterDumps calculator', 'How much of a region\u2019s land data centers take up.'],
+    ['toroid.jpg', 'Sabbotarchy index', 'Scores how an institution is drained from the inside.'],
+    ['polyhedral.svg', 'Polyhedral Minds', 'An assessment that renders how you think as a shape.', 1],
+    ['errorfect.jpg', 'Errorfect', 'A linguistic autopsy: who installed the standard inside a word.'],
+    ['trackrsmackr.jpg', 'TrackRSmackR', 'A Chrome extension that bounces cookies before they land.'],
+    ['acepaste.jpg', 'AcePaste Cleaner Pro', 'Cleans invisible Unicode out of text on your device.']
+  ];
+  var MEASURED = [
+    ['sugarcypher.svg', 'Sugar brought home', 'Per person per day, from your receipts. SugarCypher.', 1],
+    ['ingress-logo.webp', 'Hidden instructions in web pages', 'Read and refused before your AI sees them. AcePaste Ingress.', 1],
+    ['acepaste.jpg', 'Invisible characters in pasted text', 'Counted and stripped. AcePaste Cleaner Pro.'],
+    ['trackrsmackr.jpg', 'Trackers landing in your browser', 'Caught and smashed. TrackRSmackR.'],
+    ['toroid.jpg', 'Institutions drained from inside', 'Scored on five signature dimensions. Sabbotarchy.'],
+    ['datacenterdumps.jpg', 'Green space lost to data centers', 'Read from satellite vegetation data. DataCenterDumps.'],
+    ['polyhedral.svg', 'The shape of how you think', 'Polyhedral Minds.', 1],
+    ['crushhh.jpg', 'What you expect from a relationship', 'Often unknown even to yourself. REEQ, in Crushhh.'],
+    ['errorfect.jpg', 'The standard hidden inside a word', 'Errorfect.']
+  ];
+  var fromPairs = function (list, k) { var x = pick(list); return { img: W + x[0], contain: x[3], kicker: k, title: x[1], body: x[2] }; };
+  var BOOKS = [
+    ['named-and-counted.jpg', 'Named and Counted', 'Directional dysfunction in governing structures. Kindle and paperback.'],
+    ['psifiles-book.jpg', '\u03A8files', 'The apparatus that designs the public mind. Kindle and hardcover.'],
+    ['a-is-for-asshole.jpg', 'A is for Asshole', 'A field guide to spotting and dodging them.']
+  ];
+  var MAP = {
+    'Trackers': function () { return { img: W + 'trackrsmackr.jpg', kicker: '0 trackers', title: 'Not here, and not on your machine', body: 'This site loads none. TrackRSmackR, the lab\u2019s cookie bouncer, seals trackers in a vault and smashes them on a timer.' }; },
+    'Sites': function () { return site('One of the sites'); },
+    'Games': function () { return { img: W + 'lucidlux.png', kicker: 'Games', title: 'Lucid Lux', body: 'Sches has no turns: everyone plans in secret and moves at once, on a board with no edges. Plus TapBoom, Resonant and Batduko.' }; },
+    'Extensions': function () { return fromPairs([['trackrsmackr.jpg', 'TrackRSmackR', 'Privacy: the cookie bouncer, in the Chrome Web Store.'], ['acepaste.jpg', 'AcePaste Cleaner Pro', 'AI security: strips hidden text before it reaches your prompt.']], 'Extension'); },
+    'Packages': function () { return { img: W + 'ingress-logo.webp', contain: 1, kicker: 'On npm', title: '@acepaste/ingress', body: 'Plus ingress-http and ingress-mcp: the gate between the web and your AI, as code you can drop in.' }; },
+    'Downloads': function () { return { img: W + 'ingress-logo.webp', contain: 1, kicker: 'npm downloads', title: 'AcePaste Ingress packages', body: 'Counted from npm\u2019s public download figures.' }; },
+    'Books': function () { return fromPairs(BOOKS, 'Book'); },
+    'Papers': function () { return fromList('#research ol.papers > li:not(.is-forthcoming):not(.is-locked)', 'Paper'); },
+    'Live R&D': function () { return fromList('#live-rd ol.papers > li', 'Running now'); },
+    'Tools': function () { return fromPairs(TOOLS, 'A tool'); },
+    'Now measured': function () { return fromPairs(MEASURED, 'Now measured'); },
+    'Person': function () { return { img: 'assets/briar-v2.jpg', pos: 'center 22%', kicker: 'The team', title: 'Briar Morgan Greenway, with Claude', body: 'Founder and director, working with Claude, an AI from Anthropic. Every claim is labeled for what it is.' }; }
+  };
+  var media = g.querySelector('.g-media'), kick = g.querySelector('.g-kicker'), h = g.querySelector('h4'), body = g.querySelector('p:last-child');
+  var show = function (counter) {
+    var b = counter.querySelector('.lbl b'); if (!b) return;
+    var f = MAP[b.textContent.trim()]; if (!f) return;
+    var d = f(); if (!d) return;
+    g.classList.add('is-swap');
+    setTimeout(function () {
+      g.classList.remove('is-idle');
+      media.className = 'g-media' + (d.img ? (d.contain ? ' contain' : '') : ' text');
+      media.innerHTML = '';
+      if (d.img) { var im = new Image(); im.alt = ''; im.src = d.img; if (d.pos) im.style.objectPosition = d.pos; media.appendChild(im); } else { media.textContent = d.text || d.title; }
+      kick.textContent = d.kicker || ''; h.textContent = d.title || ''; body.textContent = d.body || '';
+      var top = getComputedStyle(counter).borderTopColor; g.style.setProperty('--g-tone', top);
+      g.classList.remove('is-swap');
+    }, 90);
+  };
+  [].forEach.call(document.querySelectorAll('.counters .counter'), function (c) {
+    c.addEventListener('mouseenter', function () { show(c); });
+    c.addEventListener('focusin', function () { show(c); });
+  });
 })();
 </script>
 </body>
