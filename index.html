@@ -40,8 +40,8 @@
 .list-signup .ls-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .list-signup :focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
 
-/* lab-numbers row: ten counters sit 5 + 5 on wide screens; the Live R&D counter is a link */
-@media (min-width: 1101px) { .counters { grid-template-columns: repeat(5, 1fr); } }
+/* lab-numbers row: eleven counters sit 6 + 5 on wide screens; the Live R&D counter is a link */
+@media (min-width: 1101px) { .counters { grid-template-columns: repeat(6, 1fr); } }
 .counter-link { position: relative; transition: background .15s; }
 .counter-link:hover { background: rgba(255,255,255,.12); }
 .counter-link .counter-a { color: inherit; text-decoration: none; border: 0; }
@@ -50,6 +50,7 @@
 .counter-link:focus-within { outline: 3px solid var(--yellow, #ffd23f); outline-offset: 2px; }
 .counter:nth-child(9) { border-top-color: #3cc4f0; }
 .counter:nth-child(10) { border-top-color: #a58cff; }
+.counter:nth-child(11) { border-top-color: #ff7a1a; }
 </style>
 </head>
 <body>
@@ -90,9 +91,9 @@
   <div class="wrap hero-inner">
     <p class="eyebrow">ThinkWell Labs · independent research &amp; development laboratory · est. 2024</p>
     <h1 class="hero-title">
-      Perched at the <span class="c-cyan">threshold</span>.
+      Measuring what <span class="c-cyan">hasn&rsquo;t been measured</span>.
     </h1>
-    <p class="hero-lede">Most of what shapes a life works below the threshold of notice: too small, too slow, too spread out or too familiar to perceive. ThinkWell Labs finds the mechanism, builds the instrument that brings it into view, and where the structure is broken, designs a better one. That work spans security, language, cognition, governance and the built world, and every claim is labeled for what it is.</p>
+    <p class="hero-lede">Some of what shapes a life is never measured: the sugar hidden in a week of groceries, the invisible text inside a web page, the way an institution is drained from within. Some is measured badly, and some resists being measured at all. ThinkWell Labs builds the instruments that bring it into view, puts them in people&rsquo;s hands, and publishes the method so anyone can check the reading. Measurement here is for the person being measured: it gives them the choice back. Every claim is labeled for what it is.</p>
     <div class="hero-actions">
       <a class="btn btn-yellow" href="#work">See the work</a>
       <a class="btn btn-ghost" href="#briar">Meet the team of one</a>
@@ -105,7 +106,7 @@
       <span class="lbl"><b>Trackers</b>On this site.</span>
     </div>
     <div class="counter" role="listitem">
-      <span class="num" data-count="14" data-count-hosts="#work a.card" data-count-add="1">14</span>
+      <span class="num" data-count="15" data-count-hosts="#work a.card" data-count-add="1">15</span>
       <span class="lbl"><b>Sites</b>Live, including this one.</span>
     </div>
     <div class="counter" role="listitem">
@@ -133,8 +134,18 @@
       <span class="lbl"><b>Papers</b>Free to read and share.</span>
     </div>
     <div class="counter counter-link" role="listitem">
-      <span class="num" data-count-of="#live-rd ol.papers > li" data-count="1">1</span>
+      <span class="num" data-count-of="#live-rd ol.papers > li" data-count="2">2</span>
       <span class="lbl"><b><a class="counter-a" href="#live-rd">Live R&amp;D</a></b>Experiments, run in the open.</span>
+    </div>
+    <!-- Tools across every linked site (games, services, books and papers excluded), counted 2026-12-18:
+         AcePaste Ingress 5 (gate; MCP, repo, package and file scanners) · AcePaste Cleaner Pro 1 · TrackRSmackR 1 ·
+         Toroid 6 (Two Cycles, Polymorphic Matrix, Catalysis Toroid, Removal Economy, Sabbotarchy, Cost ledger) ·
+         PsiFiles 1 (Topology) · DataCenterDumps 2 (tracker, calculator) · Errorfect 1 · Polyhedral Minds 1 · Crushhh 1 · plus1 1 ·
+         Arttra 1 (wall preview) · twl.today 4 (Quotients, Kith & Revere Audit, GRIgate explorer, ledger verifier) ·
+         SugarCypher 3 (receipt reader, label scanner, coach). Update this total when a tool is added or retired. -->
+    <div class="counter" role="listitem">
+      <span class="num" data-count="28">28</span>
+      <span class="lbl"><b>Tools</b>Free or paid, across every site.</span>
     </div>
     <div class="counter" role="listitem">
       <span class="num" data-count="1">1</span>
@@ -149,7 +160,7 @@
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">01 · The work</p>
-      <h2 id="work-h">Fourteen sites including this one, four games, two browser extensions, three npm packages and three books. <span class="muted">All designed, built and launched by one person.</span></h2>
+      <h2 id="work-h">Fifteen sites including this one, four games, two browser extensions, three npm packages and three books. <span class="muted">All designed, built and launched by one person.</span></h2>
     </div>
 
     <h3 class="sub-head">AI security &amp; privacy</h3>
@@ -219,6 +230,16 @@
           <h3>DataCenterDumps</h3>
           <p>Maps data center sites, built, under construction and abandoned, with their land footprint and the green space that stood there before, read from satellite vegetation data. The calculator estimates how much of a region's land they take up.</p>
           <span class="url">datacenters.rooted.wang ↗</span>
+        </div>
+      </a>
+
+      <a class="card" href="https://sugar.twl.today" rel="noopener" style="--tone:#ff7a1a">
+        <div class="media" style="background:#fff4e6"><img src="assets/work/sugarcypher.svg" alt="Sucrosé, SugarCypher's scheming sugar cube guide" loading="lazy" style="object-fit:contain;object-position:center"></div>
+        <div class="body">
+          <p class="tag"><span class="badge">New</span> Instrument · hidden sugar</p>
+          <h3>SugarCypher</h3>
+          <p>Exposes the sugar hiding in your groceries. Photograph a receipt or scan a label, and SugarCypher counts the added sugar in everything you brought home, under any of its 61 names, and gives the trip a sugar exposure score. A coach suggests one swap at a time, and the Sugar Codex explains 30 sweeteners with their published glycemic index and sources. People can opt in to share an anonymous monthly total by state, to show what households really bring home and whether it drops.</p>
+          <span class="url">sugar.twl.today ↗</span>
         </div>
       </a>
 
@@ -612,6 +633,14 @@
           <span class="p-title">GRIgate: a flag for greed</span>
           <span class="p-desc">GRIgate logs every time an AI agent asks for more, and flags it on a 0–3 greed danger scale only when the ask goes beyond need or serves the asker at someone else's expense. Rules first; a model only fills gaps. Every run is hash-chained.</span>
           <span class="p-meta">Live notebook · Dec 2026 · not validated</span>
+        </a>
+      </li>
+      <li>
+        <a href="liveR%26D/frontier/">
+          <span class="p-tag"><span class="status">Program</span>Mathematics · open research</span>
+          <span class="p-title">Mathematical Frontier Discovery</span>
+          <span class="p-desc">An open-ended search for the questions no one is asking, especially about things that are unmeasured or mismeasured. Five engines run at once: finding unasked problems, inventing new mathematics, questioning foundations, connecting distant fields, and testing everything by proof, falsification and a literature search before anything is called new. First track: how coarse observation can make time look one-way.</span>
+          <span class="p-meta">Live program · Dec 2026 · no results claimed yet</span>
         </a>
       </li>
     </ol>
