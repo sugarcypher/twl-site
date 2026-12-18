@@ -40,7 +40,7 @@
 .list-signup .ls-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .list-signup :focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
 
-/* lab-numbers row: eleven counters sit 6 + 5 on wide screens; the Live R&D counter is a link */
+/* lab-numbers row: twelve counters sit 6 + 6 on wide screens; the Live R&D counter is a link */
 @media (min-width: 1101px) { .counters { grid-template-columns: repeat(6, 1fr); } }
 .counter-link { position: relative; transition: background .15s; }
 .counter-link:hover { background: rgba(255,255,255,.12); }
@@ -51,6 +51,7 @@
 .counter:nth-child(9) { border-top-color: #3cc4f0; }
 .counter:nth-child(10) { border-top-color: #a58cff; }
 .counter:nth-child(11) { border-top-color: #ff7a1a; }
+.counter:nth-child(12) { border-top-color: #19b9a8; }
 </style>
 </head>
 <body>
@@ -146,6 +147,19 @@
     <div class="counter" role="listitem">
       <span class="num" data-count="28">28</span>
       <span class="lbl"><b>Tools</b>Free or paid, across every site.</span>
+    </div>
+    <!-- Things that go unseen or unmeasured in everyday life, now read by the lab's instruments (counted 2026-12-18):
+         1 sugar brought home per person per day (SugarCypher) · 2 hidden instructions in web pages and tool output (AcePaste Ingress) ·
+         3 invisible characters in pasted text (AcePaste Cleaner Pro) · 4 trackers landing in your browser (TrackRSmackR) ·
+         5 institutions drained from inside (Sabbotarchy index) · 6 extraction by removal (Removal Economy) ·
+         7 political pressure on a system (Polymorphic Matrix) · 8 the two cycles of systemic change (The Two Cycles) ·
+         9 the cost of governance without representation (Cost ledger) · 10 green space lost to data centers (DataCenterDumps) ·
+         11 the shape of how you think (Polyhedral Minds) · 12 relationship and intimacy expectations (Experience Quotients) ·
+         13 greed in an AI agent's asks (GRIgate) · 14 who controls your Mac (Kith & Revere Audit) ·
+         15 the standard hidden inside a word (Errorfect). Update when an instrument is added or retired. -->
+    <div class="counter" role="listitem">
+      <span class="num" data-count="15">15</span>
+      <span class="lbl"><b>Now measured</b>Once unseen, now read by the lab<span class="lbl"><b>Now measured</b>Things that went unseen or unmeasured, now read by the lab&rsquo;s instruments.</span>rsquo;s instruments.</span>
     </div>
     <div class="counter" role="listitem">
       <span class="num" data-count="1">1</span>
