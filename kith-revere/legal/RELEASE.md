@@ -1,8 +1,8 @@
 # Release of Liability, Assumption of Risk and Backup Acknowledgment
 
-**Kith & Revere Audit · Version 1.0 · Effective November 17, 2026**
+**Kith & Revere Audit · Version 1.1 · Effective December 16, 2026**
 
-This Release is between you and **ThinkWell Labs LLC** ("ThinkWell Labs") and is part of the Kith & Revere Audit Terms of Service and End User License Agreement (the "Terms"). Words defined in the Terms have the same meaning here. You must accept this Release, and sign it by typing your full name, before the Software will apply any Fix.
+This Release is between you and **ThinkWell Labs** ("ThinkWell Labs") and is part of the Kith & Revere Audit Terms of Service and End User License Agreement (the "Terms"). Words defined in the Terms have the same meaning here. You must accept this Release, and sign it by typing your full name, before the Software will apply any Fix.
 
 **READ THIS CAREFULLY. BY SIGNING, YOU GIVE UP LEGAL RIGHTS, INCLUDING THE RIGHT TO SUE FOR LOSSES CAUSED BY FIXES YOU CHOOSE TO APPLY.**
 
@@ -40,7 +40,7 @@ I knowingly and voluntarily assume all risks, known and unknown, of applying Fix
 
 ## 5. Release and covenant not to sue
 
-To the fullest extent permitted by law, I, for myself and for my heirs, successors, assigns and anyone claiming through me, release, waive, discharge and covenant not to sue ThinkWell Labs LLC and its members, managers, officers, employees, contractors, agents, licensors and suppliers (the "ThinkWell Parties") for any and all claims, demands, causes of action, losses, damages, costs and expenses of every kind, known or unknown, arising out of or relating to any Fix I apply, any change to any computer resulting from it, or my reliance on the Software's results, **including claims based on the ordinary negligence of any ThinkWell Party.**
+To the fullest extent permitted by law, I, for myself and for my heirs, successors, assigns and anyone claiming through me, release, waive, discharge and covenant not to sue ThinkWell Labs, its owner, and their officers, employees, contractors, agents, licensors, suppliers, successors and assigns (the "ThinkWell Parties") for any and all claims, demands, causes of action, losses, damages, costs and expenses of every kind, known or unknown, arising out of or relating to any Fix I apply, any change to any computer resulting from it, or my reliance on the Software's results, **including claims based on the ordinary negligence of any ThinkWell Party.**
 
 ## 6. Waiver of California Civil Code section 1542
 
@@ -62,4 +62,4 @@ Disputes about this Release are resolved under Sections 16 and 17 of the Terms, 
 
 I have read this Release and the Terms, I understand that I am giving up substantial legal rights, and I sign voluntarily. Typing my full name below is my electronic signature and has the same effect as a handwritten signature. The Software records my name, the date and time, this document's version and a cryptographic fingerprint of its text, and lets me save a copy.
 
-**ThinkWell Labs LLC**, publisher · b@twl.today
+**ThinkWell Labs**, publisher · b@twl.today

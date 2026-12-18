@@ -1,8 +1,8 @@
 # Kith & Revere Audit — Terms of Service and End User License Agreement
 
-**Version 1.0 · Effective November 17, 2026**
+**Version 1.1 · Effective December 16, 2026**
 
-These Terms of Service and End User License Agreement (the "Terms") are a binding contract between you and **ThinkWell Labs LLC** ("ThinkWell Labs," "we," "us," "our"), the publisher of Kith & Revere Audit, its audit engines, fixes, guides, reports, updates, website and documentation (together, the "Software").
+These Terms of Service and End User License Agreement (the "Terms") are a binding contract between you and **ThinkWell Labs** ("ThinkWell Labs," "we," "us," "our"), the publisher of Kith & Revere Audit, its audit engines, fixes, guides, reports, updates, website and documentation (together, the "Software").
 
 **PLEASE READ THESE TERMS CAREFULLY. SECTION 17 CONTAINS A BINDING ARBITRATION AGREEMENT AND CLASS ACTION WAIVER THAT AFFECT HOW DISPUTES ARE RESOLVED. YOU MAY OPT OUT OF ARBITRATION WITHIN 30 DAYS AS DESCRIBED IN SECTION 17.8. SECTIONS 10 THROUGH 13 LIMIT OUR LIABILITY AND REQUIRE YOU TO ASSUME RISK.**
 
@@ -90,7 +90,7 @@ The Software inspects, and Fixes may change, software and settings made by Apple
 
 ## 11. Limitation of liability
 
-11.1. **TO THE FULLEST EXTENT PERMITTED BY LAW, IN NO EVENT WILL THINKWELL LABS, ITS MEMBERS, MANAGERS, OFFICERS, EMPLOYEES, CONTRACTORS, AGENTS, LICENSORS OR SUPPLIERS (THE "THINKWELL PARTIES") BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF DATA, LOSS OF USE, COMPUTER MALFUNCTION OR FAILURE, COST OF DATA RECOVERY OR SYSTEM RESTORATION, BUSINESS INTERRUPTION, LOST PROFITS, LOST REVENUE OR COST OF SUBSTITUTE GOODS OR SERVICES, ARISING OUT OF OR RELATING TO THE SOFTWARE OR THESE TERMS, HOWEVER CAUSED AND UNDER ANY THEORY OF LIABILITY (CONTRACT, TORT INCLUDING NEGLIGENCE, STRICT LIABILITY OR OTHERWISE), EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.**
+11.1. **TO THE FULLEST EXTENT PERMITTED BY LAW, IN NO EVENT WILL THINKWELL LABS, ITS OWNER, OR THEIR OFFICERS, EMPLOYEES, CONTRACTORS, AGENTS, LICENSORS, SUPPLIERS, SUCCESSORS OR ASSIGNS (THE "THINKWELL PARTIES") BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF DATA, LOSS OF USE, COMPUTER MALFUNCTION OR FAILURE, COST OF DATA RECOVERY OR SYSTEM RESTORATION, BUSINESS INTERRUPTION, LOST PROFITS, LOST REVENUE OR COST OF SUBSTITUTE GOODS OR SERVICES, ARISING OUT OF OR RELATING TO THE SOFTWARE OR THESE TERMS, HOWEVER CAUSED AND UNDER ANY THEORY OF LIABILITY (CONTRACT, TORT INCLUDING NEGLIGENCE, STRICT LIABILITY OR OTHERWISE), EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.**
 
 11.2. **TO THE FULLEST EXTENT PERMITTED BY LAW, THE THINKWELL PARTIES' TOTAL CUMULATIVE LIABILITY FOR ALL CLAIMS ARISING OUT OF OR RELATING TO THE SOFTWARE OR THESE TERMS WILL NOT EXCEED THE GREATER OF (A) THE AMOUNT YOU ACTUALLY PAID THINKWELL LABS FOR THE SOFTWARE IN THE TWELVE MONTHS BEFORE THE EVENT GIVING RISE TO THE CLAIM, OR (B) FIFTY UNITED STATES DOLLARS.**
 
@@ -150,7 +150,7 @@ These Terms are governed by the laws of the State of California and applicable f
 
 18.3. **No waiver.** Failure to enforce a provision is not a waiver of it.
 
-18.4. **Assignment.** You may not assign these Terms without our written consent. We may assign them, including in a merger or sale of assets.
+18.4. **Assignment.** You may not assign these Terms without our written consent. We may assign them, including to a company formed or reinstated to carry on the ThinkWell Labs business, or in a merger or sale of assets.
 
 18.5. **Force majeure.** We are not liable for delay or failure caused by events beyond our reasonable control, including operating-system changes by third parties.
 
@@ -162,4 +162,4 @@ These Terms are governed by the laws of the State of California and applicable f
 
 ## 19. Contact
 
-ThinkWell Labs LLC · twl.today · b@twl.today
+ThinkWell Labs · twl.today · b@twl.today
