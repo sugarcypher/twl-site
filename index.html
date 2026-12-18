@@ -52,6 +52,7 @@
 .counter:nth-child(10) { border-top-color: #a58cff; }
 .counter:nth-child(11) { border-top-color: #ff7a1a; }
 .counter:nth-child(12) { border-top-color: #19b9a8; }
+.counter .lbl a:not(.counter-a) { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -165,7 +166,7 @@
     </div>
     <div class="counter" role="listitem">
       <span class="num" data-count="1">1</span>
-      <span class="lbl"><b>Person</b>The whole team.</span>
+      <span class="lbl"><b>Person</b>The whole team, plus Claude, an AI from Anthropic. <a href="ai.html">How the lab uses AI</a>.</span>
     </div>
   </div>
 </section>
