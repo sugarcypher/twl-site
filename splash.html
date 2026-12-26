@@ -155,16 +155,18 @@ float sdf(vec3 p,int id){
     d=smin(d,seg(p,vec3(-.02,-.2,0),vec3(.08,.36,-.22))-.10);d=smin(d,seg(p,vec3(.08,.36,-.22),vec3(.02,.98,-.3))-.09);
     d=smin(d,seg(p,vec3(-.02,-.2,0),vec3(.50,.12,.14))-.10);d=smin(d,seg(p,vec3(.50,.12,.14),vec3(.76,.64,.2))-.09);
     return min(d,min(length(p-vec3(-.70,.78,.15))-.2,min(length(p-vec3(.02,.98,-.3))-.2,length(p-vec3(.76,.64,.2))-.2)));}
-  if(id==11){ // government failing one way: a leaning dome, split down one side
-    p.xy=mat2(.978,.208,-.208,.978)*p.xy;float z=.07*(abs(fract(p.y*2.3)-.5)*4.-1.),c=p.x-.20-z-.08*p.y,g=.02+.045*smoothstep(-.7,.9,p.y);
-    if(c>0.){p-=vec3(.05,-.13,0);p.xy=mat2(.990,-.139,.139,.990)*p.xy;}
-    float r=length(p.xz),a=atan(p.z,p.x),n=.5236,b=(fract(a/n)-.5)*n;
-    float d=max(length(vec3(p.x,(p.y-.02)*.9,p.z))-.60-.022*cos(a*12.),.02-p.y); // ribbed dome
-    d=min(d,max(r-.655,abs(p.y+.02)-.055));d=min(d,max(r-.46,abs(p.y+.32)-.30)); // cornice and drum
-    d=min(d,max(length(vec2(r*cos(b)-.585,r*sin(b)))-.062,abs(p.y+.32)-.30)); // columns
-    d=min(d,max(r-.74,abs(p.y+.66)-.055));d=min(d,max(r-.88,abs(p.y+.79)-.07)); // steps
-    d=min(d,max(r-.15,abs(p.y-.76)-.12));d=min(d,length(vec3(p.x,(p.y-.88)*.8,p.z))-.15);d=min(d,max(r-.028,abs(p.y-1.06)-.12)); // lantern
-    return max(d-.012,g-abs(c))*.72;}
+  if(id==11){ // switching: TapBoom's button and the three shapes riding its arc
+    float l=length(p.xy),a=atan(p.y,p.x),d=length(p)-.60;
+    d+=.022*smoothstep(.034,.012,min(abs(l-.25),abs(l-.42)))*smoothstep(-.80,-.62,cos(3.*a+1.57));
+    d=min(d,length(vec2(l-.60,p.z))-.055);
+    float g=abs(mod(a-2.3562+3.14159,6.28318)-3.14159); // the arc is open at the upper left
+    d=min(d,(g>.7854?length(vec2(l-.90,p.z)):min(length(p-vec3(0,.90,0)),length(p-vec3(-.90,0,0))))-.058);
+    vec3 q=p-vec3(.69,.58,0);q.xy=mat2(.956,-.292,.292,.956)*q.xy;d=min(d,box(q,vec3(.165,.165,.14),.03));
+    q=p-vec3(-.58,-.69,0);q.xy=mat2(.906,.423,-.423,.906)*q.xy;
+    d=min(d,max(max(abs(q.x)*.866+q.y*.5,-q.y)-.105,abs(q.z)-.13)-.025);
+    q=p-vec3(.65,-.63,0);float t=mod(atan(q.x,q.y)+.62832,1.256637)-.62832;vec2 v=length(q.xy)*vec2(abs(sin(t)),cos(t)); // five-pointed star
+    vec2 A=vec2(0,.235),B=vec2(.0647,.0890),e=B-A,w=v-A;float k=length(w-e*clamp(dot(w,e)/dot(e,e),0.,1.))*sign(e.x*w.y-e.y*w.x);
+    return min(d,max(k-.012,abs(q.z)-.13)-.018)*.85;}
   // word: one sphere cut at every position
   float s=.36,i=clamp(floor(p.x/s+.5),-2.,2.);float o=(h1(i+4.)-.5)*.42;
   return (max(length(vec3(p.x,p.y-o,p.z))-1.02,abs(p.x-i*s)-.135)-.012)*.8;}
@@ -279,7 +281,14 @@ vec3 solid(int id,vec3 q,vec3 n,vec3 N,vec3 p,vec3 d,vec3 re,float fr,float thru
     else if(id==8){if(abs(q.z)<.03){al=vec3(.08,.1,.12);mt=.9;}else{al=vec3(.85,.58,.2);mt=.3;}}
     else if(id==9){al=mix(vec3(.93,.20,.34),vec3(.12,.46,.88),smoothstep(-.07,.07,q.x+.06*sin(q.y*6.)));mt=.24;}
     else if(id==10){al=vec3(.88,.9,.9);if(length(q-vec3(.02,.98,-.3))<.23)em=vec3(1.6,1.,.2);else if(min(length(q-vec3(-.70,.78,.15)),length(q-vec3(.76,.64,.2)))<.215)al=vec3(.10,.42,.6);}
-    else{al=vec3(.84,.82,.76)*(.86+.2*vn(q.xy*13.));vec2 w=mat2(.978,.208,-.208,.978)*q.xy;float c=w.x-.20-.07*(abs(fract(w.y*2.3)-.5)*4.-1.)-.08*w.y;em=vec3(1.5,.30,.06)*smoothstep(.085,.03,abs(c))*.55;}
+    else{float l=length(q.xy),a=atan(q.y,q.x);mt=.2;
+      if(length(q)<.64&&l<.575){al=vec3(.86,.07,.08);al*=1.-.55*smoothstep(.034,.014,min(abs(l-.25),abs(l-.42)))*smoothstep(-.80,-.62,cos(3.*a+1.57));}
+      else if(l<.70)al=vec3(.03,.032,.04);
+      else if(length(q.xy-vec2(.69,.58))<.235)al=vec3(.22,.48,.90);
+      else if(length(q.xy-vec2(-.58,-.69))<.235)al=vec3(.92,.62,.14);
+      else if(length(q.xy-vec2(.65,-.63))<.26)al=vec3(.22,.68,.34);
+      else{float h=mod(1.5708-a+6.28318,6.28318)/4.7124;al=mix(mix(vec3(.98,.62,.05),vec3(.20,.78,.32),smoothstep(0.,.22,h)),mix(vec3(.12,.45,.96),vec3(.36,.30,.95),smoothstep(.45,.62,h)),smoothstep(.2,.42,h));
+        al=mix(al,mix(vec3(.20,.78,.32),vec3(.98,.62,.05),smoothstep(.82,1.,h)),smoothstep(.62,.82,h));em=al*.25;}}
     x=al*(fill*1.6+key*df+lp)+re*(mt+(1.-mt)*.5*fr)*mix(vec3(1),al*1.4+.1,step(.25,mt)*step(mt,.5))+al*thru*.12+em;}
   else{float cut=smoothstep(.8,.95,abs(n.x));vec3 al=mix(vec3(.86,.16,.09),vec3(.97,.86,.68),cut);
     x=al*(fill*1.7+key*df+lp)+re*(.05+.5*fr)+al*thru*.18;}
@@ -448,7 +457,7 @@ const THINGS=[ // order matches the shapes in the shader
   ['The dark of the night sky','Orbital Illumination Index, now in design, will measure what space mirrors do to it.','Orbital Illumination Index'],
   ['The fit between two people','Crushhh and plus1 match people through compatibility.','Crushhh and plus1'],
   ['The forces on a decision','VolaVue maps the pressures and the consequences before you act.','VolaVue'],
-  ['Which way failure runs','Named and Counted learns to measure its direction.','Named and Counted']];
+  ['The cost of switching','TapBoom times what a rule change costs you, in speed and accuracy.','TapBoom']];
 const ORDER=[0,1,2,5,3,7,4,6,8,9,10,11],N=THINGS.length;
 
 /* ---------- text ---------- */
