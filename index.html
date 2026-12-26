@@ -52,6 +52,13 @@
 .counter:nth-child(10) { border-top-color: #a58cff; }
 .counter:nth-child(11) { border-top-color: #ff7a1a; }
 .counter:nth-child(12) { border-top-color: #19b9a8; }
+/* the arrow from the 3 packages to their downloads: the two cards count the same thing */
+.counter-same { position: relative; z-index: 2; }
+.same-arrow { --p: 24px; position: absolute; top: calc(var(--p) + .5em); left: calc(var(--p) + .86em); right: calc(-8px - var(--p)); height: 3px; transform: translateY(-50%); border-radius: 3px; background: linear-gradient(90deg, #19b9a8, #ff5c8a); font-size: clamp(52px, 5.2vw, 80px); pointer-events: none; }
+.same-arrow::before, .same-arrow::after { content: ""; position: absolute; top: 50%; width: 13px; height: 13px; border: solid #19b9a8; border-width: 3px 0 0 3px; border-radius: 3px 0 2px; transform: translateY(-50%) rotate(-45deg); left: 1px; }
+.same-arrow::after { left: auto; right: 1px; border-color: #ff5c8a; border-width: 3px 3px 0 0; border-radius: 0 3px 0 2px; transform: translateY(-50%) rotate(45deg); }
+@media (max-width: 1280px) { .same-arrow { --p: 20px; right: calc(-8px - 18px); } }
+@media (max-width: 460px) { .same-arrow { --p: 16px; right: calc(-8px - 16px); } }
 /* glimpse: the empty space right of the hero text previews whichever counter is hovered or focused */
 .glimpse { display: none; }
 @media (min-width: 820px) {
@@ -178,13 +185,14 @@ html.splash body > :not(#splash) { display: none; }
       <span class="num" data-count="2">2</span>
       <span class="lbl"><b>Extensions</b>Privacy and AI security.</span>
     </div>
-    <div class="counter" role="listitem">
+    <div class="counter counter-same" role="listitem">
       <span class="num" data-count="3">3</span>
+      <span class="same-arrow" aria-hidden="true"></span>
       <span class="lbl"><b>Packages</b>AI security, on npm.</span>
     </div>
     <div class="counter" role="listitem">
       <span class="num" data-count="23392" data-dl-counter>23,392</span>
-      <span class="lbl"><b>Downloads</b>Of those packages, on npm.</span>
+      <span class="lbl"><b>Downloads</b>Of those 3 packages, on npm, since 10-26-2026.</span>
     </div>
     <div class="counter" role="listitem">
       <span class="num" data-count="3">3</span>
