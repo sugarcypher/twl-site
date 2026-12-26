@@ -75,6 +75,40 @@
 </style>
 </head>
 <body>
+<!-- Welcome splash: opens splash.html over this page once per visit, then removes itself -->
+<style>
+html.splash { background: #0b0d10; }
+html.splash body { overflow: hidden; }
+html.splash body > :not(#splash) { display: none; }
+#splash { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 2147483000; background: #0b0d10; transition: opacity .9s; }
+#splash.lift { opacity: 0; pointer-events: none; }
+</style>
+<script>
+(function () {
+  try {
+    if (sessionStorage.getItem('twl-splash') || location.hash || /bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) return;
+  } catch (e) { return; }
+  var root = document.documentElement, f = document.createElement('iframe'), open = true;
+  f.id = 'splash'; f.title = 'Welcome to ThinkWell Labs'; f.src = 'splash.html';
+  function lift() {
+    if (!open) return; open = false; clearTimeout(guard);
+    try { sessionStorage.setItem('twl-splash', '1'); } catch (e) {}
+    root.classList.remove('splash');
+    window.dispatchEvent(new Event('resize'));
+    f.classList.add('lift');
+    setTimeout(function () { f.remove(); }, 950);
+  }
+  var guard = setTimeout(lift, 6000); // if the splash can't load, the homepage opens by itself
+  window.addEventListener('message', function (e) {
+    if (e.source !== f.contentWindow || e.origin !== location.origin) return;
+    if (e.data === 'twl-splash:ready') clearTimeout(guard);
+    if (e.data === 'twl-splash:done') lift();
+  });
+  root.classList.add('splash');
+  document.body.appendChild(f);
+  f.addEventListener('load', function () { f.focus(); });
+})();
+</script>
 
 <a class="tw-skip" href="#main">Skip to content</a>
 
