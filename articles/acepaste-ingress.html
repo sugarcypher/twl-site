@@ -15,7 +15,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://twl.today/articles/acepaste-ingress.html">
 <meta property="og:image" content="https://twl.today/assets/twl-logo.jpeg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Prompt Injection From Web Pages: A Gate Before Your Agent", "description": "If your AI agent reads the web, any page can talk to it. The page you see and the page your agent reads aren't always the same: text pushed off screen, colored to match the background, tucked into attributes and comments, or written in invisible characters.", "url": "https://twl.today/articles/acepaste-ingress.html", "author": {"@type": "Person", "name": "Briar Morgan Greenway"}, "publisher": {"@type": "Organization", "name": "ThinkWell Labs", "url": "https://twl.today/"}, "datePublished": "2026-11-21", "dateModified": "2026-12-09"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Prompt Injection From Web Pages: A Gate Before Your Agent", "description": "If your AI agent reads the web, any page can talk to it. The page you see and the page your agent reads aren't always the same: text pushed off screen, colored to match the background, tucked into attributes and comments, or written in invisible characters.", "url": "https://twl.today/articles/acepaste-ingress.html", "author": {"@type": "Person", "name": "Briar Morgan Greenway"}, "publisher": {"@type": "Organization", "name": "ThinkWell Labs", "url": "https://twl.today/"}, "datePublished": "2026-11-21", "dateModified": "2026-12-29"}</script>
 <link rel="stylesheet" href="../assets/chrome.css">
 <style>
 :root {
@@ -141,7 +141,7 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--bg-rise); p
 <li><strong>Hostile.</strong> Nothing is delivered, and nothing can release it: not an approval, a retry or the cache. The refusal is logged.</li>
 </ul>
 
-<p>Ingress refuses by default. Anything the model would receive that a person viewing the page wouldn't see is suspect. Internal errors count as refusals, not passes.</p>
+<p>Ingress refuses by default. Hidden text that carries a request is refused; hidden text with no request in it is removed before delivery and noted on the receipt. Internal errors count as refusals, not passes.</p>
 
 <h2>What it checks</h2>
 
@@ -194,19 +194,23 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--bg-rise); p
 <li><code>ingress filescan</code> and <code>ingress corpusscan</code> find hidden text in PDF, Word, Excel and PowerPoint files and image metadata, and check a RAG folder, moving poisoned files aside.</li>
 </ul>
 
+<h2>Current release (0.18.1)</h2>
+
+<p><code>ingress setup</code> adds Ingress to your AI apps in one command: <code>npx -y -p @acepaste/ingress@0.18.1 ingress setup</code>. Version 0.18.0 finds more hidden text, including text hidden by CSS attribute selectors, and reads more hidden requests as requests. Version 0.18.1 keeps the same detection and fixes slowdowns on pages built to stall the reader.</p>
+
 <h2>Install</h2>
 
-<p>It works with MCP agents such as Claude Desktop, Claude Code and Cursor, which get <code>ingress_fetch</code> and <code>ingress_scan</code> tools. To try it from a terminal: <code>npx @acepaste/ingress https://acepaste.xyz/ingress/try/hidden.html</code> (a test page with one hidden instruction, so it gets refused). It runs on your own machine or server, with no telemetry; no ThinkWell Labs service sits between your agent and the web, and your logs and receipts stay with you. It still contacts the sites you fetch, refreshes public blocklists daily, and <code>pkgcheck</code> looks up npm and PyPI; <a href="https://github.com/sugarcypher/acepasteINGRESS/blob/main/PRIVACY.md" rel="noopener">PRIVACY.md</a> lists every contact. The current version is 0.12.2.</p>
+<p>It works with MCP agents such as Claude Desktop, Claude Code and Cursor, which get <code>ingress_fetch</code> and <code>ingress_scan</code> tools. To try it from a terminal: <code>npx @acepaste/ingress https://acepaste.xyz/ingress/try/hidden.html</code> (a test page with one hidden instruction, so it gets refused). It runs on your own machine or server, with no telemetry; no ThinkWell Labs service sits between your agent and the web, and your logs and receipts stay with you. It still contacts the sites you fetch, refreshes public blocklists daily, and <code>pkgcheck</code> looks up npm and PyPI; <a href="https://github.com/sugarcypher/acepasteINGRESS/blob/main/PRIVACY.md" rel="noopener">PRIVACY.md</a> lists every contact. The current version is 0.18.1.</p>
 
 <h2>Measured, honestly</h2>
 
-<p>On a sealed test of 1,002 attacks it had never seen (Hidden Injection Bench held-out-v2, scored once), version 0.11.0, released on npm on 2026-11-28, caught 63.8% of truly hidden attacks (60.1% of all attacks), with 0 false alarms on the 1,002 benign items in that sealed set. About one hidden injection in three still gets through. Version 0.10.0 caught 28.1% and 35.5%, with 4.8% false alarms. Versions 0.12.0, 0.12.1 and 0.12.2 change no free detector, so these figures still describe them. HIB and Ingress have the same author, and the same author wrote the attack and benign sets, so they likely lean toward known techniques; real pages (messy CSS, off-screen accessibility text) will probably raise more false alarms. The <a href="https://github.com/sugarcypher/acepasteINGRESS/blob/main/docs/HIB-RESULTS-fixes.md" rel="noopener">full results, intervals and method</a> are on GitHub.</p>
+<p>SEALED-3 is a test set no version of Ingress had seen before it was scored, once. Version 0.18.0 caught 78.7% of truly hidden attacks (558 of 709) and 61.5% of all attacks (615 of 1,000), with false alarms on 5.3% of benign items (53 of 1,000). All 53 were web pages, 8.6% of the benign pages. The targets set before scoring were 85%, 70% and at most 1%; none was met. Counting hidden text removed without an alarm, 98.4% of truly hidden attacks never reached the agent. The attacks and Ingress have the same author; the benign half and the perception check were written independently. Version 0.18.1 has the same detection. <a href="https://github.com/sugarcypher/acepasteINGRESS/blob/main/docs/SEALED-3.md" rel="noopener">Full results, intervals and method</a>.</p>
 
 <p>On its own self-built test corpus (version 0.9.1): 90 of 90 attacks refused, 48 of 48 ordinary documents passed clean, 3 of 3 ambiguous documents held as suspect, never hostile, with a median analysis time of 0.3 milliseconds. Those are regression figures on fixtures written for the project, not a claim about the open web.</p>
 
 <h2>What it doesn't do</h2>
 
-<p>It misses most plainly visible injections (BIPIA: 0.02%): there is no model in the scan, which keeps it deterministic and private, but it doesn't judge meaning. It also misses text that scripts add after the page loads, which matters on the modern web, where many pages are built in the browser, and instructions in MCP tool parameter descriptions. Use it alongside model-side defenses and least-privilege tools.</p>
+<p>It still misses many plainly visible injections: on BIPIA's held-out attacks, version 0.16.1 refused 67.0%. The scan is rules plus a small local text classifier, with no large language model, so it stays deterministic and private, but it doesn't understand meaning, and a reworded attack can get past it. The browser sandbox needs Chromium. The SEALED-3 run used it on escalation; with it off, Ingress misses text that scripts add after the page loads. Use it alongside model-side defenses and least-privilege tools.</p>
 
 <p>Its judgment of visible prose is deliberately narrow: only the strongest instruction-like text is refused, and only a person can release those refusals, out of band. Ingress and the approval broker govern only the calls routed through them: if your agent also has a raw fetch or a shell, it can go around them. It's pre-1.0, so interfaces may still change.</p>
 
