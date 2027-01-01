@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060a0f">
+<title>Caecusoscopy: Measuring What People Can't See — ThinkWell Labs</title>
+<meta name="description" content="A method for finding influences people don't notice, from the footprints they leave: seven conditions, a four-stage ladder of confidence, one worked example that holds in part and one that finds nothing.">
+<meta name="author" content="Briar Morgan Greenway">
+<link rel="canonical" href="https://twl.today/papers/caecusoscopy.html">
+<link rel="icon" href="../assets/twl-logo.jpeg" type="image/png">
+<meta property="og:title" content="Caecusoscopy">
+<meta property="og:description" content="A method for finding influences people don't notice, from the footprints they leave.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://twl.today/papers/caecusoscopy.html">
+<style>
+:root{--bg:#060a0f;--bg-card:#0a1019;--ink:#e9ecef;--ink-soft:#a8b1bc;--ink-faint:#8a93a1;--rule:#18202c;--core:#d6a45c;--arch:#6cd2ee;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box}html,body{margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--arch)}a:hover{color:#a6e6f7}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px var(--pad);border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:13px}
+.top a{color:var(--ink-soft);text-decoration:none}.top a:hover{color:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px}
+aside{position:sticky;top:24px;align-self:start;padding-top:56px}
+aside h2{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 12px;font-weight:500}
+aside ul{list-style:none;margin:0;padding:0}aside li{margin:0 0 8px;font-size:14px;line-height:1.4}
+aside a{color:var(--ink-soft);text-decoration:none}aside a:hover{color:var(--core)}
+article{max-width:68ch;padding:56px 0 96px;min-width:0}
+.tag{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--core)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5vw,52px);line-height:1.1;margin:12px 0 16px;letter-spacing:-.01em}
+.byline{color:var(--ink-faint);font-size:15px;margin:0 0 40px}
+article h2{font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.25;margin:56px 0 16px;scroll-margin-top:24px}
+h3{font-size:18px;margin:32px 0 8px}
+p{margin:0 0 18px}strong{color:#fff;font-weight:600}ul,ol{margin:0 0 20px;padding-left:24px}li{margin:0 0 8px}
+.pull{font-family:var(--serif);font-size:22px;line-height:1.4;border-left:3px solid var(--core);padding-left:20px;margin:32px 0}
+.tbl{overflow-x:auto;margin:8px 0 28px;border:1px solid var(--rule);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+th{text-align:left;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);font-weight:500;background:var(--bg-card)}
+th,td{padding:12px 14px;border-bottom:1px solid var(--rule);vertical-align:top}tr:last-child td{border-bottom:0}
+td:first-child{color:var(--ink);font-weight:500}td{color:var(--ink-soft)}
+article a,td{overflow-wrap:anywhere}
+.note{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink-faint)}
+footer{border-top:1px solid var(--rule);padding:24px var(--pad);font-family:var(--mono);font-size:12px;color:var(--ink-faint);text-align:center}footer a{color:var(--ink-soft)}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}aside{position:static;padding-top:32px;border-bottom:1px solid var(--rule);padding-bottom:20px}article{padding-top:32px}}
+@media print{@page{margin:20mm}body{background:#fff;color:#111;font-size:11pt}aside,.top,footer{display:none}.wrap{display:block;padding:0}article{max-width:none;padding:0}strong,td:first-child{color:#111}td,.byline,.note,th{color:#333}th{background:#f2f2f2}a{color:#111}.tbl,th,td,.note{border-color:#bbb}h2,h3{break-after:avoid}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html">← thinkwell labs</a><a href="../papers.html">all papers</a></div>
+<div class="wrap">
+<aside aria-label="Contents"><h2>Contents</h2><ul><li><a href="#short">In short</a></li><li><a href="#definition">Definition</a></li><li><a href="#where">Where it comes from</a></li><li><a href="#two">Two ways to show the unseen</a></li><li><a href="#factors">The seven conditions</a></li><li><a href="#threshold">The convergence threshold</a></li><li><a href="#ladder">The four stages</a></li><li><a href="#position">Beside other methods</a></li><li><a href="#limits">Limits</a></li><li><a href="#facebook">Example 1: holds in part</a></li><li><a href="#popcorn">Example 2: finds nothing</a></li><li><a href="#own">The lab's own claims</a></li><li><a href="#provenance">Who made what</a></li><li><a href="#references">References</a></li></ul></aside>
+<article>
+<div class="tag">method · the root of the lab's work</div>
+<h1>Caecusoscopy</h1>
+<p class="byline">Briar Morgan Greenway · ThinkWell Labs · version 2.0 · December 2026 · <a href="Caecusoscopy-white-paper.pdf">PDF</a> · <a href="/ai.html">AI use</a></p>
+
+<h2 id="short">In short</h2>
+<p>Some influences can't be seen by the people they act on. They still leave footprints: in language, in behavior, in incentives, in what institutions produce. Caecusoscopy is a method for reading those footprints without claiming more than they show.</p>
+<p>It sets seven conditions that an analysis has to meet, a threshold for calling a finding warranted, and four stages of confidence. None of the stages is proof. This paper applies the method twice: once to a case that holds only in part, and once to a famous case where it finds nothing.</p>
+
+<h2 id="definition">Definition</h2>
+<p>The word joins the Latin <em>caecus</em>, blind or unseen, and the Greek <em>skopein</em>, to examine. It means the examination of blind zones: not the revelation of the invisible, but the disciplined study of the measurable distortions that invisible structures produce.</p>
+<p><strong>Caecusoscopy is a disciplined analytical method for identifying structural influences that are not consciously recognized by participants, through systematic examination of observable downstream traces such as linguistic drift, behavioral shifts, incentive gradients, or institutional deviations.</strong></p>
+<p>It is not a belief system, not a predictive doctrine, and not a claim of hidden omniscience.</p>
+<p class="pull">The method does not claim to see the unseen directly. It examines the measurable footprints that unseen structures leave behind.</p>
+
+<h2 id="where">Where it comes from</h2>
+<p>Caecusoscopy grew out of Greenway's work on upstream factors: the things that shape what people do before they feel they are choosing. That is the subject of the course and book <a href="https://psifiles.fyi" rel="noopener">Ψfiles</a>. Studying such factors raises an obvious question: how do you know an influence is there, and not just a good story? This method is the answer the lab holds itself to.</p>
+
+<h2 id="two">Two ways to show the unseen</h2>
+<p>ThinkWell Labs finds and measures what people can't see, and shows them. What they do with it is theirs. The work divides by how directly a thing can be measured.</p>
+<div class="tbl"><table><thead><tr><th>Kind</th><th>How it works</th><th>Examples</th></tr></thead><tbody>
+<tr><td>Reveal</td><td>The hidden thing can be detected directly and pointed at. What matters is how often the instrument is right.</td><td>Invisible characters in a paste (AcePaste Cleaner Pro), hidden instructions in a page (AcePaste Ingress), trackers (TrackRSmackR), added sugar on a label (SugarCypher)</td></tr>
+<tr><td>Infer</td><td>Only its footprints can be measured. What matters is how strong the inference is. This is where Caecusoscopy applies.</td><td>Institutions drained from the inside (Toroid), greed carried over into AI (Greed Recursion)</td></tr></tbody></table></div>
+<h3>How a thing hides</h3>
+<p>Imperceivable things hide in three ways, and one thing can use more than one.</p>
+<div class="tbl"><table><thead><tr><th>Way</th><th>What it means</th><th>Example</th></tr></thead><tbody>
+<tr><td>Invisible</td><td>It is there and can't be perceived</td><td>Zero-width characters in copied text</td></tr>
+<tr><td>Scattering</td><td>It is spread out, so nobody holds the whole</td><td>A tracker that sees a little of you on each of many sites</td></tr>
+<tr><td>Replacement</td><td>Something else was put in its place</td><td>A word that carries a judgment where a description belongs</td></tr></tbody></table></div>
+<p>The three ways are Greenway's. The one-line meanings are the lab's working wording and may change.</p>
+
+<h2 id="factors">The seven conditions</h2>
+<p>An analysis is caecusoscopic only if all seven are present throughout. Without any one of them, it falls outside the method.</p>
+<ol>
+<li><strong>Baseline.</strong> A stable reference condition must exist before any claim of influence. Without one, no deviation can be detected, and the claim is an unsupported assertion.</li>
+<li><strong>Trace evidence.</strong> The structure isn't perceived directly, but it leaves measurable signatures: shifts in framing, asymmetries in information, sudden convergence, distorted incentives, procedural irregularities. The trace is the only legitimate way in.</li>
+<li><strong>Perceptual opacity.</strong> The people in the system don't recognize the influence. They experience the result as natural, inevitable, or self-evident. Openly declared motives belong to other methods.</li>
+<li><strong>Structural mediation.</strong> The cause examined lies in the system's architecture (information systems, framing, incentives, platform design, institutions), not in one person's intention.</li>
+<li><strong>Downstream consequence.</strong> The influence must produce observable outcomes. Without them the analysis is speculation.</li>
+<li><strong>Non-intent dependence.</strong> Nobody has to have planned the outcome. The method studies conditions and results, not motives. This is what separates it from conspiracy analysis.</li>
+<li><strong>Falsifiability through proxy failure.</strong> The claim collapses if no observable proxies can be shown, if no baseline can be established, or if independent analysts can't reproduce the interpretation from the same evidence. This is not a weakness. It is the source of the method's integrity.</li>
+</ol>
+
+<h2 id="threshold">The convergence threshold</h2>
+<p>The seven conditions say when an analysis is legitimate. They don't say when it has earned confidence. For that, three things have to appear together.</p>
+<ul>
+<li><strong>Trace density.</strong> Several indicators appear that would be unlikely to appear together under baseline conditions. One, however striking, is not enough.</li>
+<li><strong>Cross-proxy convergence.</strong> The evidence comes from different kinds of trace. A great deal of one kind does not meet the threshold.</li>
+<li><strong>Analytic reproducibility.</strong> Independent analysts who apply <em>the same baseline definitions and the same criteria</em> to the same evidence reach substantially similar conclusions. Agreement alone does not count: people can agree because they share a bias, or because they looked at different things.</li>
+</ul>
+
+<h2 id="ladder">The four stages</h2>
+<div class="tbl"><table><thead><tr><th>Stage</th><th>What is there</th><th>What may be said</th></tr></thead><tbody>
+<tr><td>1 · Pattern suspicion</td><td>One or two traces, weakly connected</td><td>A possibility. No structural claim.</td></tr>
+<tr><td>2 · Proxy convergence</td><td>Several traces align above the baseline, but no independent replication, or only one kind of trace</td><td>A candidate inference, worth pursuing</td></tr>
+<tr><td>3 · Warranted structural inference</td><td>Different kinds of trace converge, and independent analysts reproduce the result</td><td>A stable inference, open to revision</td></tr>
+<tr><td>4 · Structural inference stability</td><td>It persists across time, further data, or independent cases</td><td>The strongest claim the method makes. Still not proof.</td></tr></tbody></table></div>
+<p>A claim can also fall off the ladder, when a condition fails or better evidence contradicts it.</p>
+
+<h2 id="position">Beside other methods</h2>
+<p><strong>Foucauldian discourse analysis</strong> examines how structural power shapes perception. In its usual form it does not require a point at which an analysis would count as wrong. <strong>Institutional economics</strong> studies how incentives shape behavior, usually through actors who know what they want. <strong>Systems dynamics</strong> maps feedback and emergent behavior with formal rigor, and does not treat the participants' unawareness as significant in itself.</p>
+<p>Caecusoscopy takes trace evidence from the first, structural mediation from the second, and emergent non-intent from the third. It adds the required baseline, the collapse conditions, and the convergence threshold. These are broad characterizations of large fields, and there are exceptions in each.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li><strong>Scale.</strong> The larger and more tangled a system, the harder it is to attribute a trace. The method is strongest for institutions, organizations, and networks.</li>
+<li><strong>Opacity is hard to verify.</strong> People may know of an influence and not say so, or half know. This is the method's most vulnerable condition and the first place to challenge a finding.</li>
+<li><strong>It needs a history.</strong> Where nothing was ever stable, there is no baseline and the method doesn't apply.</li>
+<li><strong>The analyst is inside, too.</strong> Whoever looks for hidden influence is also under some. Reproduction by others reduces this. Nothing removes it.</li>
+</ul>
+
+<h2 id="facebook">Example 1: Facebook's ranking, a case that holds in part</h2>
+<p>In January 2018 Facebook changed its News Feed to favor "meaningful social interactions". Two claims about the result have to be kept apart.</p>
+<ul><li><strong>The narrow claim:</strong> the ranking rewarded divisive political posts, and political parties adapted to it.</li><li><strong>The wide claim:</strong> the ranking made people more polarized or radical.</li></ul>
+<h3>The conditions</h3>
+<p><strong>Baseline.</strong> The months before the change took hold. For shares of posts by local US parties, that is measurable: in the first half of 2018, posts by local Democratic parties were shared more (222,297 against 150,862) [1, 2].</p>
+<p><strong>Traces, of four kinds.</strong></p>
+<ul>
+<li><em>Behavior.</em> In the first half of 2019, posts by local Republican parties were shared about twice as often as those by Democratic ones (1,684,586 against 800,659). The study's authors say they cannot directly identify the cause, and they did not analyze tone. The gap had narrowed by 2021, and the company disputed the reading [1, 2, 3].</li>
+<li><em>Language.</em> A 2019 internal memo, as quoted by NBC News, described parties as "trapped in an inescapable cycle of negative campaigning by the incentive structures of the platform" [3].</li>
+<li><em>Incentives.</em> Around the change, all emoji reactions were to count five times as much as a like. The angry reaction was later cut, and set to zero in 2020 [4]. A 2018 internal slide said: "Our algorithms exploit the human brain's attraction to divisiveness" [5].</li>
+<li><em>Institutional output.</em> A company researcher found in 2016 that 64% of joins to extremist groups came from the company's own recommendations [5]. A test account made by a Facebook researcher in 2019 was recommended QAnon groups within two days [6]. The first predates the 2018 change, and both concern recommendations, not the feed. They bear on the company's systems, not on this change.</li>
+</ul>
+<p><strong>Opacity.</strong> In a 2018 survey, 53% of US Facebook users said they did not understand why certain posts were in their feed [7]. In a small study of 40 people, 25 did not know the feed was filtered at all [8].</p>
+<p><strong>Structural mediation and non-intent.</strong> The cause examined is a ranking formula. Frances Haugen, who released the documents: "No one at Facebook is malevolent, but the incentives are misaligned" [9].</p>
+<h3>What speaks against it</h3>
+<p>The wide claim has been tested directly. During the 2020 US election, researchers gave consenting users a chronological feed for about three months. They saw different content, and there was no significant change in how polarized they were [10]. Cutting like-minded sources by about a third, for 23,377 users, changed none of eight attitude measures [11].</p>
+<p>Those studies have limits. Meta staff were among the authors, three months is short, and critics point out that emergency measures were changing the normal feed at the time [12]. Later work on X, a different platform, is mixed. Showing people more or less partisan hostility moved their feelings toward the other side by about two points in a hundred [13]. A seven-week trial found that X's algorithm shifted some political opinions, and did not significantly change hostility between parties [14].</p>
+<h3>Where that leaves it</h3>
+<div class="tbl"><table><thead><tr><th>Claim</th><th>Stage</th><th>Why</th></tr></thead><tbody>
+<tr><td>Narrow: the ranking rewarded divisive posts, and parties adapted</td><td>2 · Proxy convergence</td><td>Behavior, language, and incentives point the same way. Nobody independent has applied this baseline and these criteria, much of the evidence is leaked and quoted secondhand, and the best data can't identify the cause.</td></tr>
+<tr><td>Wide: it made people more polarized or radical</td><td>Not supported at present</td><td>The most direct experiments on Facebook found no significant change. They don't settle it for longer periods.</td></tr></tbody></table></div>
+<p>That many institutions reached similar conclusions about Facebook is agreement, not reproduction in this method's sense. They used different questions, different evidence, and different standards.</p>
+
+<h2 id="popcorn">Example 2: "Eat Popcorn", a case that finds nothing</h2>
+<p>In 1957 the market researcher James Vicary announced that he had flashed "Eat Popcorn" and "Drink Coca-Cola" on a cinema screen, too briefly for anyone to notice. Over six weeks and 45,699 patrons, he said, popcorn sales rose 57.5% and Coca-Cola sales 18.1% [15]. It became one of the best-known stories of hidden influence. It is exactly what this method exists to examine, and exactly the kind of story it has to be able to turn down.</p>
+<div class="tbl"><table><thead><tr><th>Condition</th><th>Finding</th></tr></thead><tbody>
+<tr><td>Baseline</td><td><strong>Fails.</strong> Sales were "compared with previous records". No matched control was described: not for the day, the audience, the film, the weather, or the season [15, 16].</td></tr>
+<tr><td>Trace evidence</td><td><strong>Fails.</strong> The data were never published. In 1962 Vicary said he had "a small amount of data – too small to be meaningful" [17].</td></tr>
+<tr><td>Opacity</td><td>Claimed by design</td></tr>
+<tr><td>Structural mediation</td><td>Claimed: the projection itself</td></tr>
+<tr><td>Consequence</td><td><strong>Fails.</strong> The sales figures are the only evidence for the consequence, and they are the figures he withdrew.</td></tr>
+<tr><td>Non-intent</td><td>Not at issue. This would have been deliberate.</td></tr>
+<tr><td>Falsifiability</td><td><strong>Collapses.</strong> A controlled retest is reported to have found no change in sales; the account is secondhand. Canadian television flashed "Phone Now" 352 times in one program, and calls did not rise [17].</td></tr></tbody></table></div>
+<p><strong>Result: no finding. The claim does not reach Stage 1.</strong> There is no trace that could be suspected of anything.</p>
+<p>That is a result about Vicary's claim, not about everything below awareness. A 1996 meta-analysis of 23 effects on consumer choice found no significant overall effect, and a very small one (about <em>r</em> = .06) once two outlying experiments were removed [18]. Later laboratory work found that a hidden brand name could sway a choice of drink, mostly in people who were already thirsty [19]. Those effects are small, depend on conditions, and come from laboratories. They don't rescue a cinema in 1957.</p>
+<p><strong>What did spread was the belief.</strong> By the early 1980s, by one summary of the surveys, 81% of people asked had heard of subliminal advertising, and more than two thirds of those thought it worked [17]. The story of the hidden influence had more effect than the influence.</p>
+
+<h2 id="own">Where the lab's own claims stand</h2>
+<p>The ladder applies here first. Only claims that infer something hidden from its traces have a stage.</p>
+<div class="tbl"><table><thead><tr><th>Claim</th><th>Stage</th><th>What it lacks</th></tr></thead><tbody>
+<tr><td>Toroid: scores for how institutions are drained from the inside</td><td>2</td><td>Independent analysts. A <a href="/replicate/">blind replication kit</a> is open to anyone who hasn't seen the scores.</td></tr>
+<tr><td>Facebook, narrow claim (Example 1)</td><td>2</td><td>Independent analysts, and original documents instead of reports about them</td></tr>
+<tr><td>Greed Recursion in AI</td><td>Not on the ladder yet</td><td>The proposed tests haven't been run</td></tr>
+<tr><td>Slack and Structural Reflection</td><td>Not on the ladder yet</td><td>No data have been collected</td></tr>
+<tr><td>Autonomous Network Propagators</td><td>Not on the ladder yet</td><td>Its results are from synthetic data</td></tr></tbody></table></div>
+<p>No claim of the lab's stands at Stage 3 today. Proposals, such as the Chassisuum and the Trustee Commonwealth, aren't inferences and have no stage. Instruments that reveal something directly are judged by how often they are right.</p>
+
+<h2 id="provenance">Who made what</h2>
+<p><strong>Greenway:</strong> the method, its name, the seven conditions, the convergence threshold, the four stages, and the three ways a thing hides.</p>
+<p><strong>Drafted at ThinkWell Labs with AI, for Greenway's review:</strong> the division into reveal and infer, both worked examples, the stages given to the lab's own claims, and the shorter wording of the first sections. See <a href="/ai.html">AI use</a>.</p>
+<p><strong>Checked:</strong> the sources were looked up in December 2026. Those marked † could not be opened in the original and are cited through a report, a copy, or an abstract.</p>
+
+<h2 id="references">References</h2>
+<ol>
+<li>Reuning, K., Whitesell, A., &amp; Hannah, A. L. (2022). Facebook algorithm changes may have amplified local Republican parties. <em>Research &amp; Politics</em>, 9(2). <a href="https://doi.org/10.1177/20531680221103809">doi.org/10.1177/20531680221103809</a> † (abstract)</li>
+<li>Kissell, M. R. (2022, June 10). New research shows Facebook algorithm change may have helped boost visibility and engagement to local Republican parties across U.S. Miami University. <a href="https://miamioh.edu/news/2022/06/new-research-shows-facebook-algorithm-change-may-have-helped-boost-visibility-and-engagement-to-local-republican-parties-across-u.s..html">miamioh.edu</a></li>
+<li>Zadrozny, B. (2022, June 8). Facebook's 2018 algorithm change boosted local GOP groups, research finds. NBC News. <a href="https://www.nbcnews.com/tech/social-media/facebooks-2018-algorithm-change-boosted-local-gop-groups-research-find-rcna27503">nbcnews.com</a></li>
+<li>Ingram, D. (2021, October 27). Emoji reactions were a cute addition to Facebook. They became a headache. NBC News. <a href="https://www.nbcnews.com/tech/tech-news/emoji-reactions-cute-addition-facebook-became-headache-rcna3747">nbcnews.com</a></li>
+<li>Mehta, I. (2020, May 27). Facebook reportedly knew its algorithms promoted extremist groups, but did nothing. The Next Web, reporting Horwitz, J., &amp; Seetharaman, D., <em>The Wall Street Journal</em>, May 26, 2020. <a href="https://thenextweb.com/news/facebook-reportedly-knew-its-algorithms-promoted-extremist-groups-but-did-nothing">thenextweb.com</a> †</li>
+<li>Zadrozny, B. (2021, October 22). "Carol's Journey": What Facebook knew about how it radicalized users. NBC News. <a href="https://www.nbcnews.com/tech/tech-news/facebook-knew-radicalized-users-rcna3581">nbcnews.com</a></li>
+<li>Smith, A. (2018, September 5). Many Facebook users don't understand how the site's news feed works. Pew Research Center. <a href="https://www.pewresearch.org/short-reads/2018/09/05/many-facebook-users-dont-understand-how-the-sites-news-feed-works/">pewresearch.org</a></li>
+<li>Eslami, M., Rickman, A., Vaccaro, K., et al. (2015). "I always assumed that I wasn't really that close to [her]": Reasoning about invisible algorithms in the news feed. <em>CHI 2015</em>. <a href="https://courses.cs.umbc.edu/graduate/691/spring21/pdf/Eslami_Algorithms_CHI15.pdf">copy</a></li>
+<li>Pelley, S., &amp; Haugen, F. (2021, October 3). Interview. <em>60 Minutes</em>, CBS News. <a href="https://www.rev.com/transcripts/facebook-whistleblower-frances-haugen-60-minutes-interview-transcript">transcript</a></li>
+<li>Guess, A. M., Malhotra, N., Pan, J., et al. (2023). How do social media feed algorithms affect attitudes and behavior in an election campaign? <em>Science</em>, 381(6656), 398–404. <a href="https://doi.org/10.1126/science.abp9364">doi.org/10.1126/science.abp9364</a> † (abstract; corrections have been published)</li>
+<li>Nyhan, B., Settle, J., Thorson, E., et al. (2023). Like-minded sources on Facebook are prevalent but not polarizing. <em>Nature</em>, 620, 137–144. <a href="https://doi.org/10.1038/s41586-023-06297-w">doi.org/10.1038/s41586-023-06297-w</a></li>
+<li>Bagchi, C., Menczer, F., Lundquist, J., et al. (2024). Social media algorithms can curb misinformation, but do they? <a href="https://arxiv.org/abs/2409.18393">arxiv.org/abs/2409.18393</a> † (abstract)</li>
+<li>Piccardi, T., Saveski, M., Jia, C., et al. (2025). Reranking partisan animosity in algorithmic social media feeds alters affective polarization. <em>Science</em>, 390(6776). <a href="https://arxiv.org/abs/2411.14652">arxiv.org/abs/2411.14652</a> † (preprint)</li>
+<li>Gauthier, G., Hodler, R., Widmer, P., &amp; Zhuravskaya, E. (2026). The political effects of X's feed algorithm. <em>Nature</em>, 652, 416–423. <a href="https://www.nature.com/articles/s41586-026-10098-2">nature.com</a></li>
+<li>Rogers, S. (1992). How a publicity blitz created the myth of subliminal advertising. <em>Public Relations Quarterly</em>, 37, 12–17. <a href="https://gwern.net/doc/statistics/bias/1992-rogers.pdf">copy</a></li>
+<li>Saegert, J. Advertising, subliminal. <em>Encyclopedia of Communication and Information</em>. <a href="https://www.encyclopedia.com/media/encyclopedias-almanacs-transcripts-and-maps/advertising-subliminal">encyclopedia.com</a></li>
+<li>Pratkanis, A. R. (1992). The cargo-cult science of subliminal persuasion. <em>Skeptical Inquirer</em>, 16. Quotes Danzig, F., <em>Advertising Age</em>, 1962. <a href="https://strangetextsbutcher.blogspot.com/2019/06/the-cargo-cult-science-of-subliminal.html">unofficial copy</a> †</li>
+<li>Trappey, C. (1996). A meta-analysis of consumer choice and subliminal advertising. <em>Psychology &amp; Marketing</em>, 13(5), 517–530. <a href="https://ir.lib.nycu.edu.tw/handle/11536/14246/1/11536-14246-1.pdf">copy</a></li>
+<li>Karremans, J. C., Stroebe, W., &amp; Claus, J. (2006). Beyond Vicary's fantasies: The impact of subliminal priming and brand choice. <em>Journal of Experimental Social Psychology</em>, 42(6), 792–798. <a href="http://esercitazionestatistica.pbworks.com/w/file/fetch/80193170/02_Karremanns_Vicary_2006_Beyond-Vicary.pdf">copy</a></li>
+</ol>
+<p class="note">Version 2.0, December 2026. Challenges are welcome at <a href="mailto:b@twl.today?subject=Challenge">b@twl.today</a>. © 2026 ThinkWell Labs. Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license noopener">CC BY-NC-ND 4.0</a>: share it unchanged, cite Briar Morgan Greenway, ThinkWell Labs, and do not sell it.</p>
+</article>
+</div>
+<footer>© ThinkWell Labs · <a href="../terms.html">terms</a> · <a href="../privacy.html">privacy</a> · zero trackers, zero external requests</footer>
+</body>
+</html>
